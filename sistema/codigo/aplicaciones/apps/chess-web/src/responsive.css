@@ -1,0 +1,286 @@
+/*
+ * Capa transversal de adaptación.
+ *
+ * No redefine la identidad visual ni la distribución de escritorio de las
+ * rutas. Sólo endurece los límites de sus contenedores compartidos para que
+ * una vista particular no vuelva a imponer un ancho mayor que el viewport.
+ */
+html,
+body,
+#root,
+.site-shell,
+.admin-shell {
+  max-width: 100%;
+  min-width: 0;
+}
+
+body {
+  overflow-x: clip;
+}
+
+main,
+section,
+article,
+aside,
+nav,
+form,
+fieldset,
+.cf-template-main,
+.cf-template-body,
+.admin-content,
+.admin-content > main,
+.workspace-page,
+.page-container,
+.admin-page,
+.admin-panel {
+  min-width: 0;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+fieldset,
+[role='dialog'],
+.backoffice-form-section-fields > *,
+.record-detail-grid > *,
+.catalog-form-grid > *,
+.admin-filter-grid > *,
+.admin-form-grid > * {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.backoffice-form-section-fields > * {
+  align-self: start;
+}
+
+.admin-content,
+.admin-content > main {
+  overflow-wrap: anywhere;
+}
+
+.record-grid-scroll,
+.table-box,
+.teacher-homework-results-table,
+.teacher-evaluation-results-table,
+.teacher-classroom-attendance-table-wrap,
+[class$='-table-wrap'],
+[class$='-table-scroll'] {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 64rem) {
+  .workspace-page,
+  .page-container,
+  .admin-page,
+  .admin-content > main {
+    max-width: 100%;
+  }
+
+  .admin-page-heading,
+  .record-detail-heading,
+  .record-toolbar,
+  .record-toolbar-actions,
+  .catalog-actions,
+  .workspace-heading,
+  .page-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .record-toolbar-actions,
+  .record-search {
+    flex: 1 1 16rem;
+  }
+
+  .record-search input {
+    width: 100%;
+  }
+
+  .modal-backdrop > [role='dialog'],
+  [class$='-modal-backdrop'] > [role='dialog'],
+  [class$='-dialog-backdrop'] > [role='dialog'],
+  .feedback-dialog,
+  .training-config-dialog,
+  .global-board-settings-dialog,
+  .teacher-exercise-search-dialog,
+  .teacher-attempt-review {
+    box-sizing: border-box;
+    width: min(42rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .xt-tournament-info-page .table-box,
+  #buscador-y-tabla .table-box {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .workspace-page,
+  .page-container,
+  .admin-page,
+  .admin-content > main {
+    width: 100%;
+    padding-inline: clamp(0.75rem, 3.5vw, 1.25rem);
+  }
+
+  .admin-panel,
+  .record-detail,
+  .record-toolbar,
+  .record-grid-panel {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .admin-page-heading,
+  .record-detail-heading,
+  .record-toolbar,
+  .workspace-heading {
+    align-items: stretch;
+  }
+
+  .record-toolbar-actions,
+  .catalog-actions,
+  .record-editor-actions,
+  .feedback-actions,
+  .route-load-failure-actions,
+  .academy-confirmation-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.65rem;
+  }
+
+  .record-toolbar-actions > *,
+  .record-editor-actions > *,
+  .feedback-actions > *,
+  .route-load-failure-actions > *,
+  .academy-confirmation-actions > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .record-search {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .record-detail-grid,
+  .backoffice-form-section-fields,
+  .catalog-form-grid,
+  .admin-filter-grid,
+  .admin-form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .record-detail-wide,
+  .form-field-wide,
+  .backoffice-field-wide {
+    grid-column: 1 / -1 !important;
+  }
+
+  .social-tabs,
+  .game-side-tablist,
+  .studies-tabs,
+  .admin-tabs,
+  [role='tablist'] {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  .button,
+  button,
+  a {
+    overflow-wrap: anywhere;
+  }
+
+  .modal-backdrop,
+  [class$='-modal-backdrop'],
+  [class$='-dialog-backdrop'] {
+    padding: 0.75rem;
+  }
+
+  .modal-backdrop > [role='dialog'],
+  [class$='-modal-backdrop'] > [role='dialog'],
+  [class$='-dialog-backdrop'] > [role='dialog'],
+  .feedback-dialog,
+  .training-config-dialog,
+  .global-board-settings-dialog,
+  .teacher-exercise-search-dialog,
+  .teacher-attempt-review {
+    width: 100%;
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .admin-content {
+    overflow-x: clip;
+  }
+
+  .xt-tournament-info-page .tabla-eventos {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 26.25rem) {
+  .workspace-page,
+  .page-container,
+  .admin-page,
+  .admin-content > main {
+    padding-inline: 0.625rem;
+  }
+
+  .record-toolbar-actions,
+  .catalog-actions,
+  .record-editor-actions,
+  .feedback-actions,
+  .route-load-failure-actions,
+  .academy-confirmation-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feedback-dialog,
+  .training-config-dialog,
+  .global-board-settings-dialog,
+  .teacher-exercise-search-dialog,
+  .teacher-attempt-review {
+    max-width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 36rem) {
+  .modal-backdrop > [role='dialog'],
+  [class$='-modal-backdrop'] > [role='dialog'],
+  [class$='-dialog-backdrop'] > [role='dialog'],
+  .feedback-dialog,
+  .training-config-dialog,
+  .global-board-settings-dialog,
+  .teacher-exercise-search-dialog,
+  .teacher-attempt-review {
+    max-height: calc(100dvh - 1rem);
+    overflow-y: auto;
+  }
+}

@@ -1,0 +1,190 @@
+/* Réplica acotada de ChessJugar.xml y de la capa final de ChessJugar.css.
+   El encabezado global pertenece a PublicLayout; esta hoja sólo pinta el
+   contenido que legacy sitúa dentro de .xt-body. */
+.legacy-game-page.xt-training-view {
+  min-height: calc(100dvh - var(--cf-header-height));
+  overflow: hidden;
+  background: transparent;
+}
+
+.legacy-game-page .legacy-game-body.xt-body {
+  min-height: calc(100dvh - var(--cf-header-height));
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: clamp(2rem, 4.5vh, 5rem) clamp(1.4rem, 4vw, 4rem);
+  color: #fff;
+  background:
+    radial-gradient(circle at 14% 8%, rgba(54, 197, 107, .12), transparent 34rem),
+    radial-gradient(circle at 86% 18%, rgba(216, 166, 59, .08), transparent 30rem),
+    #020a10;
+}
+
+.legacy-game-page .legacy-game-content.xt-cont-body {
+  width: min(100%, 108rem);
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: clamp(2rem, 4vh, 4.4rem);
+  margin: 0 auto;
+}
+
+.legacy-game-page .legacy-game-heading.xt-titulo-principal {
+  max-width: 76rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.legacy-game-page .legacy-game-heading h1 { margin: 0; }
+.legacy-game-page .legacy-game-heading h1 > span {
+  display: block;
+  color: #fff;
+  font-family: var(--cf-serif);
+  font-size: clamp(2.4rem, min(4.2vw, 6.5vh), 4.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-shadow: 0 1.4rem 3rem rgba(0, 0, 0, .45);
+}
+
+.legacy-game-page .xt-subtitle-premium {
+  max-width: 58rem;
+  margin: clamp(.5rem, 1vh, .9rem) auto 0;
+  color: rgba(232, 238, 244, .72);
+  font-family: var(--cf-sans);
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.legacy-game-page .legacy-game-options-section.xt-seccion,
+.legacy-game-page .legacy-game-options-section .xt-cont-sect { width: 100%; margin: 0; padding: 0; }
+
+.legacy-game-page .legacy-game-options.xt-difficulty-selector {
+  width: min(86rem, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  margin: 0 auto;
+}
+
+.legacy-game-page .legacy-game-card.xt-difficulty-card {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(13.5rem, 26vh, 18.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: clamp(1.2rem, 2.4vh, 2.4rem) clamp(1rem, 1.8vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: .8rem;
+  color: #fff;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(54, 197, 107, .11), transparent 34%),
+    linear-gradient(180deg, rgba(10, 28, 40, .82), rgba(5, 14, 22, .88));
+  box-shadow: 0 1.2rem 3.6rem rgba(0, 0, 0, .26);
+  text-align: center;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+
+.legacy-game-page .legacy-game-card.xt-difficulty-card::before { display: none; content: none; }
+.legacy-game-page .legacy-game-card.xt-difficulty-card:hover {
+  transform: translateY(-.35rem);
+  border-color: rgba(54, 197, 107, .40);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(54, 197, 107, .16), transparent 38%),
+    linear-gradient(180deg, rgba(10, 28, 40, .92), rgba(5, 14, 22, .94));
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, .36), 0 0 0 1px rgba(54, 197, 107, .08);
+}
+.legacy-game-page .legacy-game-card:focus-visible { outline: .2rem solid var(--cf-green-bright); outline-offset: .25rem; }
+
+.legacy-game-page .xt-card-badge {
+  position: absolute;
+  top: clamp(.7rem, 1.4vh, 1.2rem);
+  right: clamp(.7rem, 1.4vh, 1.2rem);
+  z-index: 1;
+  padding: .4rem .85rem;
+  border-radius: 3rem;
+  box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .3);
+  color: #fff;
+  font-size: clamp(.75rem, .9vw, .9rem);
+  font-weight: 800;
+  letter-spacing: .12rem;
+  text-transform: uppercase;
+}
+.legacy-game-page .xt-card-badge.live { background: linear-gradient(135deg, #4dabf7, #1c5fb8); }
+.legacy-game-page .xt-card-badge.popular { background: linear-gradient(135deg, #d8a63b, #b98224); }
+
+.legacy-game-page .legacy-game-card .xt-card-icon {
+  width: clamp(4.4rem, 8vh, 5.8rem);
+  height: clamp(4.4rem, 8vh, 5.8rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto clamp(.6rem, 1.6vh, 1.2rem);
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: .8rem;
+  color: #fff;
+  transition: transform .22s ease;
+}
+.legacy-game-page .legacy-game-card:hover .xt-card-icon { transform: scale(1.08); }
+.legacy-game-page .xt-icon-partida { background: linear-gradient(135deg, #4dabf7, #1c5fb8); }
+.legacy-game-page .xt-icon-torneo { background: linear-gradient(135deg, #d8a63b, #8f6415); }
+.legacy-game-page .legacy-game-animated-icon { width: clamp(2.3rem, 4.2vh, 3rem); height: clamp(2.3rem, 4.2vh, 3rem); overflow: visible; }
+.legacy-game-page .legacy-game-knight, .legacy-game-page .legacy-game-speed-lines, .legacy-game-page .legacy-game-trophy, .legacy-game-page .legacy-game-crown, .legacy-game-page .legacy-game-trophy-spark { transform-box: fill-box; transform-origin: center; }
+.legacy-game-page .legacy-game-speed-lines, .legacy-game-page .legacy-game-trophy-spark { opacity: .76; }
+.legacy-game-page .legacy-game-card:hover .legacy-game-knight { animation: legacy-game-knight-hop .85s ease-in-out infinite; }
+.legacy-game-page .legacy-game-card:hover .legacy-game-speed-lines { animation: legacy-game-speed-lines .85s ease-in-out infinite; }
+.legacy-game-page .legacy-game-card:hover .legacy-game-trophy { animation: legacy-game-trophy-lift 1s ease-in-out infinite; }
+.legacy-game-page .legacy-game-card:hover .legacy-game-crown { animation: legacy-game-crown-pulse 1s ease-in-out infinite; }
+.legacy-game-page .legacy-game-card:hover .legacy-game-trophy-spark { animation: legacy-game-spark .55s ease-in-out infinite alternate; }
+
+.legacy-game-page .xt-card-title {
+  display: block;
+  margin-bottom: clamp(.4rem, 1vh, .7rem);
+  color: #fff;
+  font-family: var(--cf-serif);
+  font-size: clamp(1.55rem, 2vw, 2.15rem);
+  font-weight: 850;
+  line-height: 1.16;
+}
+.legacy-game-page .xt-card-desc {
+  display: -webkit-box;
+  max-width: 32rem;
+  overflow: hidden;
+  color: rgba(232, 238, 244, .68);
+  font-family: var(--cf-sans);
+  font-size: clamp(.95rem, 1.1vw, 1.15rem);
+  line-height: 1.34;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+@keyframes legacy-game-knight-hop { 0%,100% { transform:translate(0) rotate(0); } 45% { transform:translate(1px,-2px) rotate(4deg); } 70% { transform:translate(.4px,-1px) rotate(2deg); } }
+@keyframes legacy-game-speed-lines { 0%,100% { opacity:.35; transform:translateX(0); } 50% { opacity:1; transform:translateX(-1.4px); } }
+@keyframes legacy-game-trophy-lift { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-1.2px) scale(1.05); } }
+@keyframes legacy-game-crown-pulse { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-.8px) scale(1.08); } }
+@keyframes legacy-game-spark { from { opacity:.45; transform:scale(.88); } to { opacity:1; transform:scale(1.16); } }
+
+@media (max-width: 48rem) {
+  .legacy-game-page.xt-training-view { overflow-y: auto; }
+  .legacy-game-page .legacy-game-body.xt-body { min-height: calc(100dvh - var(--cf-header-height)); display:block; padding:1.2rem 1rem 1.8rem; }
+  .legacy-game-page .legacy-game-content.xt-cont-body { width:min(100%,25rem); gap:1rem; }
+  .legacy-game-page .legacy-game-heading.xt-titulo-principal { max-width:22rem; }
+  .legacy-game-page .legacy-game-heading h1 > span { font-size:clamp(1.95rem,8vw,2.55rem); }
+  .legacy-game-page .xt-subtitle-premium { max-width:20rem; font-size:.86rem; line-height:1.35; }
+  .legacy-game-page .legacy-game-options.xt-difficulty-selector { width:min(100%,23rem); grid-template-columns:1fr; gap:.85rem; }
+  .legacy-game-page .legacy-game-card.xt-difficulty-card { min-height:9.5rem; padding:.95rem .9rem; display:grid; grid-template-columns:3.7rem minmax(0,1fr); grid-template-rows:auto auto; column-gap:.75rem; align-items:center; text-align:left; }
+  .legacy-game-page .legacy-game-card .xt-card-icon { grid-column:1; grid-row:1 / span 2; width:3.5rem; height:3.5rem; margin:0; border-radius:.65rem; }
+  .legacy-game-page .xt-card-title, .legacy-game-page .xt-card-desc { grid-column:2; text-align:left; }
+  .legacy-game-page .xt-card-title { margin:0 4.7rem .3rem 0; font-size:clamp(1.05rem,4.5vw,1.25rem); }
+  .legacy-game-page .xt-card-desc { max-width:none; font-size:.74rem; line-height:1.32; -webkit-line-clamp:2; }
+  .legacy-game-page .xt-card-badge { top:.55rem; right:.55rem; padding:.3rem .55rem; font-size:.58rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legacy-game-page .legacy-game-card, .legacy-game-page .legacy-game-card:hover, .legacy-game-page .legacy-game-card:hover .xt-card-icon { transform:none; transition:none; }
+  .legacy-game-page .legacy-game-card:hover .legacy-game-knight, .legacy-game-page .legacy-game-card:hover .legacy-game-speed-lines, .legacy-game-page .legacy-game-card:hover .legacy-game-trophy, .legacy-game-page .legacy-game-card:hover .legacy-game-crown, .legacy-game-page .legacy-game-card:hover .legacy-game-trophy-spark { animation:none; }
+}

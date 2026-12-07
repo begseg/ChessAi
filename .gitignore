@@ -1,0 +1,105 @@
+# .NET
+**/bin/
+**/obj/
+**/.artifacts/
+**/tmp/
+*.user
+*.suo
+TestResults/
+test-results/
+artifacts/
+
+# Node
+**/node_modules/
+**/dist/
+**/.vite/
+coverage/
+server/Chess.Api/wwwroot/
+**/server/Chess.Api/wwwroot/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+.local/
+appsettings.Local.json
+*.user.json
+client_secret*.json
+App_Data/
+**/DataProtection-Keys/
+*.pfx
+*.p12
+*.pem
+*.key
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Deployment output
+ops/publish/output/
+ops/publish/*.local.json
+
+# Local build and verification output
+/.artifacts/
+/.buildcheck-*/
+/.codex-*/
+/.ef-bin/
+/.migrator-bin*/
+/.test-bin*/
+/.test-toradm/
+/build-*/
+/obj-verify/
+/output/
+/evidence/
+
+# Canonical workspace: source lives under sistema/. These root entries are
+# local compatibility junctions and must not duplicate the same content.
+/apps/
+/server/
+/tests/
+/scripts/
+/tools/
+/node_modules/
+
+# Root compatibility links to canonical documentation under documentacion/.
+/02_INGENIERIA_INVERSA_Y_MIGRACION_2026-10-31/
+/00_INVENTARIO_MONOREPO.md
+/01_APLICACIONES_DETECTADAS.md
+/02_LIBRERIAS_DETECTADAS.md
+/03_MAPA_DEPENDENCIAS.md
+/04_DEPENDENCIAS_CICLICAS.md
+/05_MAPA_DESPLIEGUE.md
+/06_INVENTARIO_ENVIRONMENTS.md
+/07_INVENTARIO_XMLMODELPROVIDER.md
+/08_METRICAS_REPOSITORIO.md
+/09_COBERTURA_INVENTARIO.md
+/10_INCERTIDUMBRES_DETECTADAS.md
+/AUDITORIA_BACKOFFICE_LOCAL.md
+/BITACORA_DESARROLLO.md
+/CODEX-AI-CHAT.md
+/CODEX-DEVELOPER.md
+/CODEX-LOCAL-IIS.md
+/CODEX-PUBLISH.md
+/CODEX-SQL.md
+/DEV-XTRATEGY.md
+/DICCIONARIO_FISICO_LEGACY_20261102.md
+/INVENTARIO_FUNCIONAL_IMPLEMENTACION.md
+/ISSUES.md
+/MIGRACION_ESTADO.json
+/MIGRACION_MAESTRA.md
+/PARIDAD_RATING_RITMOS_20261103.md
+/WORKFLOWS_LEGACY_20261102.md
+/inventario _ mapa monorepo.md
+/monoproceso.md
+/docs/validacion_funcional/
+
+# Reproducible local workspace content
+/sistema/dependencias/
+/sistema/temporal/
+/sistema/operacion/compilacion/
+/sistema/operacion/evidencia/
+/sistema/artefactos/

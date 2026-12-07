@@ -1,0 +1,34 @@
+.classroom-chat-events {
+  display: grid;
+  gap: .42rem;
+  margin: .7rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classroom-chat-event {
+  display: grid;
+  grid-template-columns: 1.65rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .48rem;
+  padding: .48rem .62rem;
+  border: 1px solid rgba(127, 155, 165, .26);
+  border-radius: .48rem;
+  background: rgba(127, 155, 165, .08);
+  color: var(--cf-soft);
+  font-size: .78rem;
+}
+
+.classroom-chat-event time { color: var(--cf-muted); font-size: .68rem; }
+.classroom-chat-event-icon { display: grid; width: 1.65rem; height: 1.65rem; place-items: center; border-radius: 50%; background: rgba(127, 155, 165, .14); }
+.classroom-chat-event-hand-raised { border-color: rgba(216, 166, 59, .45); background: rgba(216, 166, 59, .08); }
+.classroom-chat-event-microphone-invited { border-color: rgba(54, 197, 107, .42); background: rgba(54, 197, 107, .08); }
+.classroom-chat-event-microphone-revoked,
+.classroom-chat-event-session-closed,
+.classroom-chat-event-transmission-ended { opacity: .82; }
+
+@media (max-width: 36rem) {
+  .classroom-chat-event { grid-template-columns: 1.65rem minmax(0, 1fr); }
+  .classroom-chat-event time { grid-column: 2; }
+}
+

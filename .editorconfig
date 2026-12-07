@@ -1,0 +1,14 @@
+root = true
+
+[*.cs]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+dotnet_sort_system_directives_first = true
+
+[**/Persistence/Migrations/*.cs]
+generated_code = true
+dotnet_diagnostic.CA1861.severity = none
+
+[**/tests/**/*.cs]
+dotnet_diagnostic.CA1707.severity = none

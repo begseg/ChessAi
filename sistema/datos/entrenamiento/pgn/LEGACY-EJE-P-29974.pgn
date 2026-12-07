@@ -1,0 +1,12 @@
+[Event "Chess Puzzle Organizer"]
+[Site "Local"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[SetUp "1"]
+[FEN "K7/7k/8/1P6/8/7p/6p1/6R1 b - - 1 46"]
+
+46... h2 47. Rxg2 h1=Q *
+

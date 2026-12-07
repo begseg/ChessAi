@@ -1,0 +1,71 @@
+.messages-layout { display:grid; grid-template-columns:minmax(18rem,.7fr) minmax(0,1.7fr); min-height:min(52rem,calc(100dvh - 12rem)); overflow:hidden; border:1px solid rgba(255,255,255,.08); border-radius:12px; background:rgba(0,0,0,.2); }
+.social-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; border-bottom:1px solid var(--cf-border); padding-bottom:12px; }
+.social-tabs button { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--cf-border); border-radius:8px; padding:9px 13px; background:#0b1720; color:var(--cf-muted); font:800 .82rem var(--cf-sans); cursor:pointer; }
+.social-tabs button.active,.social-tabs button:hover { border-color:rgba(54,197,107,.72); color:#fff; background:rgba(54,197,107,.13); }
+.social-tabs span { display:grid; min-width:1.25rem; height:1.25rem; place-items:center; border-radius:99px; background:var(--cf-green); color:#04120a; font-size:.7rem; }
+.social-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(17rem,.75fr); gap:18px; align-items:start; }
+.social-main { display:grid; gap:18px; }.social-panel { border:1px solid var(--cf-border); border-radius:10px; padding:18px; background:rgba(6,19,29,.7); }.social-panel h2 { display:flex; align-items:center; gap:9px; margin:0 0 14px; font:800 1rem var(--cf-serif); }.social-panel h2 svg { color:var(--cf-green); }
+.friend-request-panel { border-color:rgba(54,197,107,.48); }.friend-request-outgoing { display:grid; gap:7px; margin-top:16px; padding-top:14px; border-top:1px solid var(--cf-border); }.friend-request-outgoing h3 { margin:0; font-size:.86rem; text-transform:uppercase; color:var(--cf-muted); }.friend-request-outgoing p { display:flex; justify-content:space-between; gap:12px; margin:0; padding:9px 10px; border-radius:7px; background:rgba(255,255,255,.025); }.friend-request-outgoing span { color:var(--cf-gold); font-size:.76rem; }
+.social-search { display:flex; gap:9px; }.social-search input,.social-friends > input { min-width:0; width:100%; padding:10px 11px; border:1px solid var(--cf-border); border-radius:7px; background:#061018; color:#fff; }.social-friends > input { margin-bottom:12px; }
+.social-candidates,.social-friend-list,.notification-list { display:grid; gap:8px; }.social-candidates { margin-top:14px; }.social-person { display:flex; align-items:center; gap:10px; min-width:0; padding:10px; border:1px solid rgba(148,173,190,.17); border-radius:8px; background:rgba(255,255,255,.025); }.social-person > div:not(.social-actions) { display:grid; min-width:0; gap:2px; flex:1; }.social-person strong,.social-person small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }.social-person small { color:var(--cf-muted); font-size:.75rem; }.social-avatar { flex:0 0 36px; width:36px; height:36px; border-radius:50%; object-fit:cover; background:#18313d; }.social-avatar-fallback { display:grid; place-items:center; color:#fff; font-weight:900; }.social-actions { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }.social-danger { color:#ff9a9a; }.social-activity { max-width:58rem; }.notification-item { width:100%; display:grid; gap:4px; padding:13px; border:1px solid var(--cf-border); border-radius:8px; background:#07141d; color:#fff; text-align:left; cursor:pointer; }.notification-item:hover,.notification-item:focus-visible { border-color:rgba(54,197,107,.7); }.notification-item.unread { border-left:3px solid var(--cf-green); background:rgba(54,197,107,.08); }.notification-item span,.notification-item small { color:var(--cf-muted); }.notification-item small { font-size:.72rem; }
+.messages-list { display:flex; min-height:0; flex-direction:column; padding:0 8px 8px; border-right:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.3); overflow:auto; }
+.messages-list > header { position:sticky; top:0; z-index:1; display:grid; gap:10px; padding:18px 8px 12px; background:rgba(5,15,23,.96); border-bottom:1px solid rgba(255,255,255,.06); }
+.messages-list h2 { display:flex; align-items:center; gap:8px; margin:0; font:800 1.08rem var(--cf-serif); }.messages-list h2 svg { color:var(--cf-green); }
+.messages-list input { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid rgba(255,255,255,.1); border-radius:7px; background:rgba(255,255,255,.05); color:#fff; }
+.messages-list button { width:100%; margin-top:6px; padding:12px; display:flex; align-items:center; gap:10px; border:0; border-radius:8px; background:transparent; color:#fff; text-align:left; cursor:pointer; }
+.messages-list button > span:last-child { display:grid; min-width:0; gap:4px; }.messages-list button:hover,.messages-list button.active { background:rgba(255,255,255,.08); }
+.messages-list strong { font-size:.86rem; }.messages-list small,.messages-thread small { color:var(--cf-muted); font-size:.72rem; }.conversation-avatar { flex-basis:40px; width:40px; height:40px; font-size:1rem; }
+.messages-thread { min-height:0; padding:0; display:flex; flex-direction:column; min-width:0; }.messages-thread h2 { margin:0; font:800 1.1rem var(--cf-serif); }
+.messages-thread-header { display:flex; align-items:center; gap:10px; padding:16px 20px; border-bottom:1px solid rgba(255,255,255,.07); background:rgba(0,0,0,.1); }.messages-thread-header > div { display:grid; gap:3px; }
+.messages-items { flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; align-content:start; gap:12px; padding:20px; }.messages-items article { max-width:min(75%,42rem); padding:11px 14px; border-radius:14px; background:#3c3b39; }.messages-items article.sent { align-self:flex-end; border-bottom-right-radius:2px; background:var(--cf-green); color:#05160c; }.messages-items article.received { align-self:flex-start; border-bottom-left-radius:2px; }.messages-items article small { color:inherit; opacity:.68; }.messages-items p { margin:4px 0; overflow-wrap:anywhere; }
+.messages-empty { flex:1; color:var(--cf-muted); }.messages-thread-empty { display:grid; place-content:center; min-height:20rem; padding:20px; text-align:center; }.messages-thread-empty svg { margin:auto; color:var(--cf-green); font-size:2.75rem; opacity:.55; }.messages-thread-empty h3,.messages-thread-empty p { margin:7px 0 0; }
+.messages-thread form { display:flex; gap:10px; align-items:flex-end; padding:14px 20px; border-top:1px solid rgba(255,255,255,.07); background:rgba(0,0,0,.2); }.messages-thread textarea { flex:1; min-height:48px; max-height:120px; resize:vertical; padding:12px; border:1px solid rgba(255,255,255,.1); border-radius:8px; background:rgba(255,255,255,.05); color:#fff; }.messages-thread form .button { min-height:48px; margin:0; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:48rem) { .messages-layout,.social-layout { grid-template-columns:1fr; }.messages-layout { min-height:calc(100dvh - 10rem); }.messages-list { max-height:15rem; border-right:0; border-bottom:1px solid var(--cf-border); }.messages-thread { min-height:28rem; }.social-search { flex-direction:column; }.social-tabs { gap:6px; }.social-tabs button { flex:1; justify-content:center; }.messages-items article { max-width:86%; }.messages-thread-header,.messages-thread form { padding-inline:14px; } }
+
+/* Mensajes es un espacio de trabajo completo. Sus dimensiones se expresan en
+   píxeles y viewport para que la escala tipográfica global no reduzca el área
+   útil en monitores grandes. */
+.messages-page { min-height:calc(100dvh - var(--cf-header-height)); }
+.messages-page > .page-container {
+  box-sizing:border-box;
+  width:min(1500px,calc(100% - 48px));
+  padding-block:clamp(28px,4.5vh,56px) 56px;
+}
+.messages-page .workspace-heading { max-width:1000px; margin-bottom:34px; }
+.messages-page .workspace-heading h1 { margin:12px 0; font-size:clamp(36px,4vw,58px); }
+.messages-page .workspace-heading p { font-size:15px; line-height:1.55; }
+.messages-page .social-tabs { gap:10px; margin-bottom:20px; padding-bottom:16px; }
+.messages-page .social-tabs button { min-height:46px; padding:11px 17px; font-size:14px; }
+.messages-page .social-panel { padding:24px; border-radius:13px; }
+.messages-page .social-panel h2 { margin-bottom:18px; font-size:19px; }
+.messages-page .social-activity { width:100%; max-width:none; }
+.messages-page .social-activity .notification-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.messages-page .notification-item { box-sizing:border-box; min-height:104px; gap:7px; padding:18px 20px; border-radius:10px; }
+.messages-page .notification-item strong { font-size:15px; }
+.messages-page .notification-item span { font-size:14px; line-height:1.45; }
+.messages-page .notification-item small { font-size:12px; }
+.messages-page .social-person { min-height:64px; padding:14px; }
+.messages-page .social-person strong { font-size:15px; }
+.messages-page .social-person small { font-size:13px; }
+.messages-page .social-avatar { flex-basis:44px; width:44px; height:44px; }
+.messages-page .messages-layout { min-height:min(720px,calc(100dvh - 270px)); }
+.messages-page .messages-list strong { font-size:14px; }
+.messages-page .messages-list small,
+.messages-page .messages-thread small { font-size:12px; }
+
+@media (max-width:1100px) {
+  .messages-page > .page-container { width:min(100% - 32px,1500px); }
+  .messages-page .social-activity .notification-list { grid-template-columns:1fr; }
+}
+
+@media (max-width:760px) {
+  .messages-page > .page-container { width:calc(100% - 16px); padding-block:20px 32px; }
+  .messages-page .workspace-heading { margin-bottom:24px; }
+  .messages-page .workspace-heading h1 { font-size:clamp(30px,9vw,42px); }
+  .messages-page .workspace-heading p { font-size:14px; }
+  .messages-page .social-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .messages-page .social-tabs button { width:100%; justify-content:center; padding-inline:10px; }
+  .messages-page .social-panel { padding:16px; }
+  .messages-page .notification-item { min-height:92px; padding:15px; }
+}

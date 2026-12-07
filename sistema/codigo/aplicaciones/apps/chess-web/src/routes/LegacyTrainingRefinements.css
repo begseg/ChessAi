@@ -1,0 +1,394 @@
+.legacy-training-actions button > svg {
+  width: .8rem;
+  height: .8rem;
+  margin-right: .28rem;
+  vertical-align: -.05em;
+}
+
+/* Values mirrored from Training.Styles.css: the legacy page starts its content
+   below the application bar and uses its original training title scale. */
+.legacy-training-page {
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.legacy-training-heading h1 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+}
+
+.legacy-training-shell {
+  width: min(90vw, 90rem);
+}
+
+.legacy-training-layout {
+  grid-template-columns: minmax(18.75rem, 35%) minmax(0, 1fr);
+}
+
+.training-topic-overview {
+  display: grid;
+  gap: .7rem;
+  margin: .5rem 0 1rem;
+}
+
+.training-topic-overview h3 { margin: 0; font-size: 1rem; }
+
+.training-topic-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: .65rem;
+}
+
+.training-topic-cards button {
+  display: grid;
+  gap: .25rem;
+  padding: .8rem;
+  text-align: left;
+  color: var(--cf-text);
+  border: 1px solid var(--cf-border);
+  border-radius: .6rem;
+  background: rgba(255,255,255,.03);
+  cursor: pointer;
+}
+
+.training-topic-cards button:hover,
+.training-topic-cards button.is-selected {
+  border-color: var(--cf-green);
+  background: rgba(54,197,107,.12);
+}
+
+.training-topic-cards span { color: var(--cf-muted); font-size: .8rem; }
+
+.training-puzzle-help {
+  display: grid;
+  gap: .45rem;
+  justify-items: start;
+}
+
+.training-puzzle-help p,
+.training-attempt-feedback,
+.training-puzzle-review p { margin: 0; }
+
+.training-attempt-feedback {
+  padding: .65rem .8rem;
+  border: 1px solid var(--cf-border);
+  border-radius: .45rem;
+}
+
+.training-attempt-feedback.is-correct {
+  color: #c6f9d9;
+  border-color: var(--cf-green);
+  background: rgba(54, 197, 107, .12);
+}
+
+.training-attempt-feedback.is-incorrect {
+  color: #ffe3b5;
+  border-color: #c68a30;
+  background: rgba(198, 138, 48, .12);
+}
+
+.training-puzzle-review {
+  display: grid;
+  gap: .45rem;
+  margin-top: .9rem;
+  padding: .9rem;
+  border: 1px solid var(--cf-green);
+  border-radius: .55rem;
+  background: rgba(22, 73, 50, .2);
+}
+
+.training-puzzle-review h4 { margin: 0; }
+
+.training-puzzle-review code {
+  overflow-wrap: anywhere;
+  padding: .55rem .65rem;
+  border-radius: .35rem;
+  background: #071319;
+  color: #f4d59b;
+}
+
+@media (max-width: 64rem) {
+  .legacy-training-layout { grid-template-columns: 1fr; }
+}
+
+/* Final effective layout from Views/Training/Training.Styles.css.
+   The React names below map 1:1 to its hub, sidebar, selector and action
+   regions.  Keeping this last is deliberate: it supersedes the earlier
+   provisional compact layout and preserves legacy's type scale and grid. */
+.legacy-training-page {
+  --cf-training-page-gutter: clamp(1rem, 2.4vw, 2.6rem);
+  --cf-training-section-gap: clamp(1.25rem, 2.4vw, 2.6rem);
+  --cf-training-card-radius: .8rem;
+  min-height: var(--cf-training-vh-safe, 100dvh);
+  padding: clamp(1.25rem, 3vh, 3rem) var(--cf-training-page-gutter) !important;
+  overflow-x: hidden;
+  background: transparent;
+}
+.legacy-training-shell { width:min(118rem,100%) !important; max-width:min(118rem,calc(100vw - (var(--cf-training-page-gutter) * 2))) !important; }
+.legacy-training-layout { grid-template-columns:minmax(18rem,clamp(20rem,28vw,32rem)) minmax(0,1fr) !important; gap:var(--cf-training-section-gap) !important; }
+.legacy-training-sidebar { position:sticky; top:clamp(1rem,2vh,2rem); gap:clamp(1.4rem,2.4vw,2.4rem); }
+.legacy-training-heading { text-align:left; }
+.legacy-training-heading > span { font-size:clamp(.72rem,.78vw,.92rem); letter-spacing:.14rem; margin-bottom:clamp(.45rem,1vh,.75rem); }
+.legacy-training-heading h1 { font-size:clamp(2.35rem,4vw,4.85rem) !important; line-height:1.05; margin:0 0 clamp(.75rem,1.6vh,1.3rem); letter-spacing:0; text-wrap:balance; }
+.legacy-training-heading p { max-width:37rem; font-size:clamp(.95rem,1.05vw,1.24rem); line-height:1.48; }
+.legacy-training-tools { gap:clamp(.75rem,1.2vw,1rem); }
+.legacy-training-tools h2,.legacy-training-main > h2 { font-size:clamp(1.1rem,1.35vw,1.55rem); line-height:1.2; margin:0; }
+.legacy-training-tool { gap:clamp(.8rem,1.2vw,1.1rem); min-height:0; padding:clamp(.9rem,1.45vw,1.25rem); border-radius:var(--cf-training-card-radius); }
+.legacy-training-tool > span { width:clamp(2.75rem,3.1vw,3.55rem); height:clamp(2.75rem,3.1vw,3.55rem); border-radius:.7rem; font-size:clamp(1rem,1.1vw,1.3rem); }
+.legacy-training-tool strong { font-size:clamp(.98rem,1vw,1.2rem); line-height:1.15; }
+.legacy-training-tool small { font-size:clamp(.78rem,.82vw,.95rem); line-height:1.35; }
+.legacy-training-main { display:grid; gap:clamp(1rem,1.8vw,1.5rem); min-width:0; }
+.legacy-training-cards { width:min(74rem,100%); grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,1.7vw,1.6rem); margin:0 auto; }
+.legacy-training-card { min-width:0; min-height:clamp(11.5rem,18vh,17rem); padding:clamp(1.2rem,2.4vw,2.35rem) clamp(1rem,2vw,1.8rem); border-radius:var(--cf-training-card-radius); }
+.legacy-training-card > span { width:clamp(4rem,5.2vw,5.8rem); height:clamp(4rem,5.2vw,5.8rem); margin:0 auto clamp(.75rem,1.5vh,1.2rem); border-radius:.7rem; font-size:clamp(2.25rem,3vw,3rem); }
+.legacy-training-card strong { font-size:clamp(1.35rem,2.2vw,2.2rem); line-height:1.05; }
+.legacy-training-card p { max-width:30rem; font-size:clamp(.86rem,1vw,1.08rem); line-height:1.38; }
+.legacy-training-actions { width:min(58rem,100%); gap:clamp(.8rem,1.4vw,1.2rem); margin:0 auto; }
+.legacy-training-actions button { min-height:clamp(3.15rem,5.4vh,4rem); padding:.85rem clamp(.9rem,1.5vw,1.35rem); border-radius:.72rem; font-size:clamp(.92rem,1.05vw,1.18rem); line-height:1.15; }
+
+@media (min-width:120rem) {
+  .legacy-training-page { padding-inline:clamp(2rem,4vw,6rem) !important; }
+  .legacy-training-shell { width:min(118rem,calc(100vw - 8rem)) !important; max-width:min(118rem,calc(100vw - 8rem)) !important; }
+  .legacy-training-layout { grid-template-columns:minmax(24rem,30rem) minmax(0,74rem) !important; justify-content:center; gap:clamp(2.6rem,3.2vw,4.8rem) !important; }
+  .legacy-training-main { width:100%; max-width:74rem; }
+  .legacy-training-heading h1 { font-size:clamp(4.4rem,3.6vw,6.4rem) !important; }
+  .legacy-training-heading p { font-size:clamp(1.25rem,1vw,1.75rem); }
+  .legacy-training-cards { width:100%; max-width:74rem; }
+  .legacy-training-card { min-height:clamp(14rem,13vh,18rem); }
+}
+
+@media (min-width:48rem) and (max-width:63.99rem) {
+  .legacy-training-page { padding:clamp(1.2rem,2.4vh,2rem) clamp(1rem,2.2vw,1.6rem) !important; }
+  .legacy-training-layout { grid-template-columns:minmax(0,1fr) !important; gap:clamp(1.4rem,2.4vh,2.2rem) !important; }
+  .legacy-training-sidebar { position:relative; top:auto; gap:clamp(1rem,1.8vh,1.5rem); }
+  .legacy-training-heading { width:min(43rem,100%); margin:0 auto; text-align:center; }
+  .legacy-training-heading h1 { font-size:clamp(3rem,6vw,4.15rem) !important; }
+  .legacy-training-heading p { max-width:42rem; margin:0 auto; font-size:clamp(1rem,1.65vw,1.18rem); }
+  .legacy-training-tools { width:min(44rem,100%); margin:0 auto; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .legacy-training-tools h2 { grid-column:1 / -1; }
+  .legacy-training-main { width:min(48rem,100%); margin:0 auto; }
+  .legacy-training-cards { width:min(48rem,100%); gap:clamp(.9rem,2vw,1.25rem); }
+  .legacy-training-card { min-height:clamp(10.5rem,17vh,13.5rem); padding:clamp(1rem,2vw,1.45rem); }
+  .legacy-training-card strong { font-size:clamp(1.35rem,2.8vw,1.85rem); }
+  .legacy-training-card p { font-size:clamp(.84rem,1.55vw,1rem); }
+}
+
+@media (max-width:47.99rem) {
+  .legacy-training-page { padding:clamp(1rem,2.4vh,1.5rem) clamp(.85rem,4vw,1.15rem) !important; }
+  .legacy-training-layout { grid-template-columns:minmax(0,1fr) !important; gap:clamp(1.15rem,2.4vh,1.7rem) !important; }
+  .legacy-training-sidebar { position:relative; top:auto; gap:clamp(.9rem,2vh,1.2rem); }
+  .legacy-training-heading { text-align:center; }
+  .legacy-training-heading > span { font-size:clamp(.64rem,2.8vw,.76rem); letter-spacing:.11rem; }
+  .legacy-training-heading h1 { max-width:22rem; margin-inline:auto; font-size:clamp(2.05rem,9vw,2.85rem) !important; }
+  .legacy-training-heading p { max-width:23.5rem; margin:0 auto; font-size:clamp(.82rem,3.3vw,.95rem); line-height:1.35; }
+  .legacy-training-tools { width:min(24rem,100%); margin:0 auto; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+  .legacy-training-tools h2 { grid-column:1 / -1; text-align:center; font-size:clamp(.98rem,4vw,1.15rem); }
+  .legacy-training-tool { min-height:5.4rem; flex-direction:column; justify-content:center; gap:.45rem; padding:.75rem .55rem; text-align:center; }
+  .legacy-training-tool > span { width:2.3rem; height:2.3rem; font-size:.95rem; }
+  .legacy-training-tool strong { font-size:clamp(.78rem,3.1vw,.92rem); margin:0; }
+  .legacy-training-tool small { display:none; }
+  .legacy-training-main { width:min(24rem,100%); margin:0 auto; }
+  .legacy-training-cards { width:100%; grid-template-columns:minmax(0,1fr); gap:.72rem; }
+  .legacy-training-card,.legacy-training-card.exercise { min-height:auto; grid-column:auto; flex-direction:row; justify-content:flex-start; align-items:center; gap:.85rem; padding:clamp(.82rem,3.8vw,1rem); text-align:left; }
+  .legacy-training-card > span { flex:0 0 auto; width:clamp(2.75rem,12vw,3.35rem); height:clamp(2.75rem,12vw,3.35rem); margin:0; font-size:clamp(1.65rem,7vw,2rem); }
+  .legacy-training-card strong,.legacy-training-card p { text-align:left; }
+  .legacy-training-card strong { font-size:clamp(1.05rem,4.6vw,1.28rem); }
+  .legacy-training-card p { margin-top:.28rem; font-size:clamp(.74rem,3vw,.86rem); line-height:1.28; }
+  .legacy-training-actions { width:100%; grid-template-columns:minmax(0,1fr); gap:.65rem; }
+  .legacy-training-actions button { min-height:2.9rem; padding:.7rem .85rem; font-size:clamp(.78rem,3.25vw,.92rem); }
+}
+
+/* Training.Template.html opens a configuration dialog after selecting a mode.
+   Keep its visual hierarchy while React owns focus and server-backed actions. */
+.training-modal-backdrop {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(2, 10, 15, .76);
+  backdrop-filter: blur(.35rem);
+}
+
+.training-config-dialog {
+  position: relative;
+  width: min(39rem, 100%);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(226, 177, 40, .55);
+  border-radius: .75rem;
+  box-shadow: 0 1.4rem 4rem rgba(0, 0, 0, .52), 0 0 2.2rem rgba(53, 205, 115, .08);
+  color: var(--cf-text);
+  background: linear-gradient(145deg, rgba(11, 35, 43, .98), rgba(4, 17, 24, .98));
+}
+
+.training-config-dialog h2 { margin: .25rem 2rem .45rem 0; font: 800 1.65rem var(--cf-serif); }
+.training-config-dialog p { margin: 0 0 1.2rem; color: var(--cf-muted); line-height: 1.5; }
+.training-config-kicker { color: var(--cf-green); font-size: .7rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+.training-config-close { position: absolute; top: .85rem; right: .85rem; width: 2rem; height: 2rem; border: 1px solid var(--cf-border); border-radius: .4rem; color: var(--cf-text); background: rgba(255,255,255,.05); font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.training-config-close:hover { border-color: var(--cf-gold); color: var(--cf-gold); }
+.training-config-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.training-config-grid button { min-height: 6.4rem; display: grid; align-content: center; gap: .45rem; padding: .8rem; border: 1px solid var(--cf-border); border-radius: .55rem; color: var(--cf-text); background: rgba(255,255,255,.035); text-align: center; cursor: pointer; }
+.training-config-grid button:hover, .training-config-grid button.is-selected { border-color: var(--cf-green); background: rgba(54,197,107,.12); box-shadow: inset 0 0 0 1px rgba(54,197,107,.1); }
+.training-config-grid small { color: var(--cf-muted); font-size: .72rem; }
+.training-config-dialog footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .55rem; margin-top: 1.25rem; }
+.training-config-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin: 1rem 0; }
+.training-config-tabs button { min-height: 2.4rem; border: 1px solid var(--cf-border); border-radius: .4rem; color: var(--cf-text); background: rgba(255,255,255,.04); cursor: pointer; font-weight: 800; }
+.training-config-tabs button.is-selected { border-color: var(--cf-gold); color: #ffe3a0; background: rgba(213, 162, 37, .14); }
+.training-config-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.training-config-fields label { display: grid; gap: .35rem; color: var(--cf-muted); font-size: .75rem; font-weight: 800; }
+.training-config-fields select { min-height: 2.5rem; border: 1px solid var(--cf-border); border-radius: .4rem; padding: 0 .65rem; color: var(--cf-text); background: #091821; }
+.training-config-notice { padding: .75rem; border: 1px solid rgba(226,177,40,.4); border-radius: .45rem; background: rgba(226,177,40,.08); color: #f4d595 !important; }
+.battle-friend-picker { margin: .3rem 0 .9rem; }
+.battle-friend-picker > input { box-sizing: border-box; width: 100%; min-height: 2.45rem; padding: 0 .7rem; border: 1px solid var(--cf-border); border-radius: .42rem; background: #091821; color: var(--cf-text); }
+.battle-friend-list { display: grid; max-height: 13rem; gap: .38rem; margin-top: .55rem; overflow: auto; }
+.battle-friend-list > button { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 3.3rem; padding: .45rem .55rem; border: 1px solid rgba(148,173,190,.22); border-radius: .45rem; background: rgba(255,255,255,.025); color: var(--cf-text); text-align: left; cursor: pointer; }
+.battle-friend-list > button:hover,.battle-friend-list > button.is-selected { border-color: var(--cf-green); background: rgba(54,197,107,.11); }
+.battle-friend-list img,.battle-friend-avatar { flex: 0 0 2.2rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; object-fit: cover; background: #18313d; }
+.battle-friend-avatar { display: grid; place-items: center; color: #fff; font-weight: 900; }
+.battle-friend-list span:not(.battle-friend-avatar) { display: grid; flex: 1; gap: .1rem; }.battle-friend-list small { color: var(--cf-muted); font-size: .7rem; }
+.battle-friend-list i { width: .5rem; height: .5rem; border-radius: 50%; background: #71808a; }.battle-friend-list .is-selected i { background: var(--cf-green); box-shadow: 0 0 .45rem var(--cf-green); }
+.legacy-rush-time-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; margin: .2rem 0 .85rem; }
+.legacy-rush-time-options button { min-height: 2.45rem; border: 1px solid var(--cf-border); border-radius: .4rem; color: var(--cf-text); background: rgba(255,255,255,.04); font-weight: 800; cursor: pointer; }
+.legacy-rush-time-options button.is-selected { border-color: var(--cf-gold); color: #ffe3a0; background: rgba(213,162,37,.14); }
+.legacy-rush-manual-time { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .65rem; margin: -.25rem 0 1rem; color: var(--cf-muted); font-size: .78rem; font-weight: 800; }
+.legacy-rush-manual-time input { width: 5rem; min-height: 2.25rem; border: 1px solid var(--cf-border); border-radius: .4rem; padding: 0 .6rem; color: var(--cf-text); background: #091821; }
+
+/* Faithful compact exercise-difficulty selector from legacy TrainingTopics. */
+.legacy-difficulty-dialog { width: min(30rem, 100%); padding: 0 0 .8rem; border-color: rgba(120, 158, 183, .5); background: linear-gradient(145deg, #102539, #07131d); box-shadow: 0 1.4rem 3.6rem rgba(0,0,0,.8); }
+.legacy-difficulty-dialog .training-config-close { z-index: 1; top: .62rem; right: .7rem; border: 0; background: transparent; color: #8495a3; font-size: 1.55rem; }
+.legacy-difficulty-dialog .training-config-close:hover { color: #fff; }
+.legacy-difficulty-header { min-height: 2.9rem; display: flex; align-items: center; padding: 0 .95rem; border-bottom: 1px solid rgba(154, 185, 207, .22); }
+.legacy-difficulty-dialog h2 { margin: 0; color: #f4f8fb; font: 800 1.06rem var(--cf-serif); }
+.legacy-difficulty-dialog h2 svg { color: #e6b137; margin-right: .35rem; }
+.legacy-difficulty-label { margin: .82rem .95rem .6rem !important; color: #9ba8b5 !important; font-size: .68rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+.legacy-difficulty-grid { gap: .5rem; padding: 0 .95rem; }
+.legacy-difficulty-grid button { min-height: 4.65rem; gap: .1rem; border-radius: .42rem; padding: .38rem; background: rgba(4, 16, 25, .72); }
+.legacy-difficulty-grid button svg { font-size: 1.35rem; }
+.legacy-difficulty-grid button strong { font-size: .77rem; }
+.legacy-difficulty-grid small { color: #c5cbd1; font-size: .69rem; }
+.legacy-difficulty-grid .difficulty-easy { border-color: rgba(43, 225, 175, .53); }.legacy-difficulty-grid .difficulty-easy svg { color: #4ad9b4; }.legacy-difficulty-grid .difficulty-easy.is-selected { border-color: #29e0a6; background: radial-gradient(circle at 50% 0, rgba(42,225,165,.35), rgba(4,17,27,.8) 72%); box-shadow: inset 0 0 1.25rem rgba(42,225,165,.12); }
+.legacy-difficulty-grid .difficulty-normal { border-color: rgba(218, 168, 42, .46); }.legacy-difficulty-grid .difficulty-normal svg { color: #ffd34b; }.legacy-difficulty-grid .difficulty-normal.is-selected { border-color: #d9ad35; background: radial-gradient(circle at 50% 0, rgba(213,162,37,.28), rgba(20,19,12,.85) 72%); box-shadow: inset 0 0 1.25rem rgba(213,162,37,.1); }
+.legacy-difficulty-grid .difficulty-hard { border-color: rgba(229, 79, 68, .48); }.legacy-difficulty-grid .difficulty-hard svg { color: #ff6c64; }.legacy-difficulty-grid .difficulty-hard.is-selected { border-color: #df5a51; background: radial-gradient(circle at 50% 0, rgba(211,65,54,.27), rgba(27,12,15,.84) 72%); box-shadow: inset 0 0 1.25rem rgba(211,65,54,.1); }
+.legacy-difficulty-dialog footer { display: grid; grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); gap: .55rem; margin: 1.45rem .95rem 0; }.legacy-difficulty-dialog footer > button { width: 100%; }.legacy-difficulty-dialog .legacy-difficulty-start { width: 100%; min-height: 2rem; border: 1px solid #e8b942; background: linear-gradient(90deg, #d99d22, #b98112); color: #fff; font-size: .75rem; font-weight: 900; box-shadow: 0 .35rem .7rem rgba(211,145,22,.19); }.legacy-difficulty-dialog .legacy-difficulty-start:hover { background: linear-gradient(90deg, #e7ae31, #c58d18); }.legacy-difficulty-dialog .legacy-difficulty-start:disabled { opacity: .45; cursor: not-allowed; }
+
+.training-topic-page { width: min(63rem, 100%); margin: 2rem auto 0; padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid rgba(56, 196, 117, .42); border-radius: .75rem; background: linear-gradient(135deg, rgba(7,36,38,.88), rgba(7,18,26,.94)); }
+.training-topic-page header > span { color: var(--cf-green); font-size: .7rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.training-topic-page h2 { margin: .35rem 0; font: 800 clamp(1.7rem, 3vw, 2.5rem) var(--cf-serif); }
+.training-topic-page header p { margin: 0; color: var(--cf-muted); }
+.training-topic-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .7rem; margin-top: 1.3rem; }
+.training-topic-picker button { min-height: 9rem; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; column-gap: .65rem; align-items: center; padding: .9rem; border: 1px solid var(--cf-border); border-radius: .55rem; color: var(--cf-text); background: rgba(3,13,20,.58); text-align: left; cursor: pointer; }
+.training-topic-picker button:hover, .training-topic-picker button.is-selected { border-color: var(--cf-green); background: rgba(54,197,107,.1); }
+.training-topic-picker button > span { grid-row: 1 / span 2; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: .4rem; color: var(--cf-green); background: rgba(54,197,107,.16); }
+.training-topic-picker small { color: var(--cf-muted); }
+.training-topic-picker b { grid-column: 1 / -1; align-self: end; color: var(--cf-green); font-size: .75rem; }
+.training-topic-back { margin-top: 1.25rem; border: 0; color: var(--cf-green); background: transparent; cursor: pointer; font-weight: 800; }
+
+@media (max-width: 38rem) {
+  .training-config-grid, .training-config-fields { grid-template-columns: 1fr; }
+  .training-config-dialog footer { display: grid; grid-template-columns: 1fr; }
+  .training-config-dialog footer .button { width: 100%; }
+}
+
+/* Unified training-dialog presentation. Each mode keeps its own controls, but
+   title, sections and actions share the same visual hierarchy. */
+.training-config-dialog {
+  box-sizing: border-box;
+  width: min(42rem, calc(100svw - 2rem));
+  max-height: min(47rem, calc(100dvh - 2rem));
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  overflow-y: auto;
+  border-radius: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(54,197,107,.55) rgba(255,255,255,.05);
+}
+.training-config-dialog h2 { margin-bottom: .55rem; font-size: clamp(1.45rem, 3vw, 1.85rem); }
+.training-config-dialog > p { margin-bottom: 1rem; font-size: .84rem; }
+.training-config-dialog .legacy-difficulty-label { margin: 1rem 0 .55rem !important; color: rgba(218,230,236,.68) !important; font-size: .72rem; }
+.training-config-dialog .legacy-difficulty-grid { padding: 0; gap: .7rem; }
+.training-config-dialog .legacy-difficulty-grid button { min-height: 6rem; padding: .7rem .45rem; border-radius: .62rem; }
+.training-config-dialog .legacy-difficulty-grid button strong { font-size: .88rem; }
+.training-config-dialog .legacy-difficulty-grid small { font-size: .76rem; line-height: 1.25; }
+.training-config-dialog .training-config-tabs,
+.training-config-dialog .legacy-rush-time-options { gap: .65rem; }
+.training-config-dialog .training-config-tabs button,
+.training-config-dialog .legacy-rush-time-options button { min-height: 2.7rem; border-radius: .55rem; font-size: .78rem; }
+.training-config-dialog footer {
+  display: grid;
+  gap: .65rem;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.training-config-dialog footer > button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.85rem;
+  padding: .65rem .8rem;
+  border-radius: .6rem;
+  font-size: .82rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+.training-config-dialog footer > .button-ghost { border-color: rgba(174,195,205,.25); background: rgba(255,255,255,.04); color: #e7eff2; }
+.training-config-dialog footer > .button-outline { border-color: rgba(216,166,59,.55); background: rgba(216,166,59,.1); color: #f4d58c; }
+.training-config-dialog footer > .button-green { border-color: rgba(54,197,107,.75); background: linear-gradient(180deg,#35ca72,#18904d); color: #fff; box-shadow: 0 .55rem 1.2rem rgba(26,154,80,.2); }
+.training-config-dialog footer > button:disabled { border-color: rgba(148,170,180,.18); background: rgba(148,170,180,.09); box-shadow: none; color: rgba(225,233,236,.4); opacity: 1; cursor: not-allowed; }
+
+.training-config-exercise { width: min(36rem, calc(100svw - 2rem)); padding: 1.25rem; border-color: rgba(216,166,59,.5); background: linear-gradient(145deg,rgba(10,31,40,.99),rgba(4,16,23,.99)); }
+.training-config-exercise .legacy-difficulty-header { min-height: auto; margin: -1.25rem -1.25rem 1rem; padding: 1rem 1.25rem; border-bottom-color: rgba(216,166,59,.22); background: linear-gradient(90deg,rgba(216,166,59,.11),transparent); }
+.training-config-exercise .legacy-difficulty-header h2 { font-size: 1.25rem; }
+.training-config-exercise footer { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); margin: 1.35rem 0 0; }
+.training-config-exercise .legacy-difficulty-start { min-height: 2.85rem; border-radius: .6rem; font-size: .82rem; }
+
+.training-config-rush footer { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.training-config-rush footer > :last-child { grid-column: 1 / -1; }
+.training-config-battle {
+  width: min(44rem, calc(100svw - 2rem));
+  max-height: none;
+  padding: 1.1rem 1.25rem;
+  overflow: visible;
+}
+.training-config-battle h2 { margin-block: .18rem .45rem; }
+.training-config-battle .training-config-tabs { margin: .55rem 0 .65rem; }
+.training-config-battle .battle-friend-picker { margin: 0 0 .45rem; }
+.training-config-battle .battle-friend-picker .legacy-difficulty-label { margin: 0 0 .35rem !important; }
+.training-config-battle .battle-friend-picker > input { min-height: 2.25rem; }
+.training-config-battle .battle-friend-list { max-height: 7.2rem; margin-top: .4rem; }
+.training-config-battle .battle-friend-list > button { min-height: 2.85rem; padding-block: .3rem; }
+.training-config-battle > .legacy-difficulty-label { margin: .55rem 0 .4rem !important; }
+.training-config-battle .legacy-difficulty-grid { gap: .5rem; }
+.training-config-battle .legacy-difficulty-grid button { min-height: 4rem; padding: .35rem; }
+.training-config-battle .training-config-fields { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; margin-top: .5rem; }
+.training-config-battle .training-config-fields input { box-sizing: border-box; width: 100%; min-height: 2.15rem; }
+.training-config-battle footer { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: .75rem; padding-top: .7rem; }
+.training-config-battle footer > button { min-height: 2.5rem; padding-block: .5rem; }
+.training-config-battle footer > :last-child { grid-column: 1 / -1; }
+
+@media (max-width: 38rem) {
+  .training-modal-backdrop { padding: .55rem; }
+  .training-config-dialog,
+  .training-config-exercise { width: calc(100svw - 1.1rem); max-height: calc(100dvh - 1.1rem); padding: 1rem; border-radius: .8rem; }
+  .training-config-battle { width: calc(100svw - 1.1rem); max-height: none; padding: .9rem; overflow: visible; border-radius: .8rem; }
+  .training-config-exercise .legacy-difficulty-header { margin: -1rem -1rem .85rem; padding: .9rem 1rem; }
+  .training-config-dialog .legacy-difficulty-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
+  .training-config-dialog .legacy-difficulty-grid button { min-height: 5.2rem; padding: .4rem .2rem; }
+  .training-config-dialog .legacy-difficulty-grid button strong { font-size: .74rem; }
+  .training-config-dialog .legacy-difficulty-grid small { font-size: .64rem; }
+  .training-config-exercise footer,
+  .training-config-rush footer,
+  .training-config-battle footer { grid-template-columns: 1fr; margin-inline: 0; }
+  .training-config-rush footer > :last-child,
+  .training-config-battle footer > :last-child { grid-column: auto; }
+  .training-config-battle .training-config-fields { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
+  .training-config-battle .training-config-fields label { font-size: .65rem; }
+}
+
+/* Battle Rush never scrolls inside its dialog. On exceptionally short
+   viewports the backdrop becomes the scroll surface, so every control remains
+   reachable without hiding the primary action inside the modal. */
+@media (max-height: 38rem) {
+  .training-modal-backdrop:has(.training-config-battle) {
+    align-items: start;
+    overflow-y: auto;
+  }
+  .training-config-battle { margin-block: .55rem; }
+}

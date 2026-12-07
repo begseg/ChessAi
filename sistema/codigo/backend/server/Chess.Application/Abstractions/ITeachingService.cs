@@ -1,0 +1,62 @@
+using Chess.Contracts.V1;
+
+namespace Chess.Application.Abstractions;
+
+public interface ITeachingService
+{
+    Task<IReadOnlyCollection<TeacherClassroomSessionDto>> ListMineAsync(Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<TeacherCourseGroupDto>> ListGroupsAsync(Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> GetSessionCourseContentAsync(Guid sessionId, Guid teacherUserId, CancellationToken ct);
+    Task<TeacherEvaluationResultsDto> GetEvaluationResultsAsync(Guid sessionId, Guid activityId, Guid teacherUserId, CancellationToken ct);
+    Task<TeacherHomeworkResultsDto> GetHomeworkResultsAsync(Guid sessionId, Guid activityId, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> CreateSessionCourseModuleAsync(Guid sessionId, CreateCourseModuleRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> UpdateSessionCourseModuleAsync(Guid sessionId, Guid moduleId, UpdateCourseModuleRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> DeleteSessionCourseModuleAsync(Guid sessionId, Guid moduleId, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> CreateSessionCourseCategoryAsync(Guid sessionId, Guid moduleId, CreateCourseCategoryRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> UpdateSessionCourseCategoryAsync(Guid sessionId, Guid categoryId, UpdateCourseCategoryRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> DeleteSessionCourseCategoryAsync(Guid sessionId, Guid categoryId, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> CreateSessionCourseActivityAsync(Guid sessionId, Guid categoryId, CreateCourseActivityRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> UpdateSessionCourseActivityAsync(Guid sessionId, Guid activityId, UpdateCourseActivityRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> DeleteSessionCourseActivityAsync(Guid sessionId, Guid activityId, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> CreateSessionCourseSheetAsync(Guid sessionId, Guid activityId, CreateCourseSheetRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> UpdateSessionCourseSheetAsync(Guid sessionId, Guid sheetId, UpdateCourseSheetRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> DeleteSessionCourseSheetAsync(Guid sessionId, Guid sheetId, Guid teacherUserId, CancellationToken ct);
+    Task<CourseMaterialAttachmentDto> AttachSessionCourseSheetMaterialAsync(Guid sessionId, Guid sheetId, AttachCourseMaterialRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<HomeworkFileReferenceDto> GetSessionCourseMaterialFileAsync(Guid sessionId, Guid sheetId, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<TeacherHomeworkSubmissionDto>> ListHomeworkSubmissionsAsync(Guid sessionId, Guid sheetId, Guid teacherUserId, CancellationToken ct);
+    Task<HomeworkFileReferenceDto> GetHomeworkSubmissionFileAsync(Guid sessionId, Guid submissionId, Guid teacherUserId, CancellationToken ct);
+    Task<TeacherHomeworkSubmissionDto> ReviewHomeworkSubmissionAsync(Guid sessionId, Guid submissionId, ReviewHomeworkRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> CreateSessionCourseSheetOptionAsync(Guid sessionId, Guid sheetId, CreateCourseSheetOptionRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> UpdateSessionCourseSheetOptionAsync(Guid sessionId, Guid sheetId, Guid optionId, UpdateCourseSheetOptionRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> ReorderSessionCourseSheetOptionsAsync(Guid sessionId, Guid sheetId, ReorderCourseSheetOptionsRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<CourseContentModuleDto>> DeleteSessionCourseSheetOptionAsync(Guid sessionId, Guid sheetId, Guid optionId, Guid teacherUserId, CancellationToken ct);
+    Task<CourseActivityDto> SetCourseActivityVisibilityAsync(Guid sessionId, Guid activityId, UpdateCourseActivityVisibilityRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<TeacherClassroomSessionDto> ChangeSessionStatusAsync(Guid sessionId, bool open, Guid teacherUserId, CancellationToken ct);
+    Task<TeacherClassroomSessionDto> ChangeTransmissionStatusAsync(Guid sessionId, bool active, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardDto> GetClassroomBoardAsync(Guid sessionId, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardSynchronizationDto> SynchronizeClassroomBoardAsync(Guid sessionId, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardDto> MakeClassroomBoardMoveAsync(Guid sessionId, MakeClassroomBoardMoveRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardDto> AssignClassroomBoardControllerAsync(Guid sessionId, AssignClassroomBoardControllerRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardDto> LoadClassroomBoardFenAsync(Guid sessionId, LoadClassroomBoardFenRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardDto> LoadClassroomBoardPgnAsync(Guid sessionId, LoadClassroomBoardPgnRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardDto> SelectClassroomBoardPgnNodeAsync(Guid sessionId, SelectClassroomBoardPgnNodeRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardAnnotationsDto> GetClassroomBoardAnnotationsAsync(Guid sessionId, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardAnnotationsDto> CreateClassroomBoardAnnotationAsync(Guid sessionId, CreateClassroomBoardAnnotationRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardAnnotationsDto> DeleteClassroomBoardAnnotationAsync(Guid sessionId, Guid annotationId, long expectedRevision, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomBoardAnnotationsDto> ClearClassroomBoardAnnotationsAsync(Guid sessionId, long expectedRevision, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<TeacherEnrollmentDto>> ListSessionStudentsAsync(Guid sessionId, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<ClassroomAttendanceDto>> ListAttendanceAsync(Guid sessionId, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomAttendanceDto> RegisterAttendanceAsync(Guid sessionId, Guid studentUserId, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<ClassroomMessageDto>> ListMessagesAsync(Guid sessionId, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomMessageDto> SendMessageAsync(Guid sessionId, SendClassroomMessageRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<ClassroomAssignmentDto>> ListAssignmentsAsync(Guid sessionId, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<ClassroomAssignmentAttemptResultDto>> ListAssignmentAttemptsAsync(Guid sessionId, Guid assignmentId, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomAssignmentGradeSummaryDto> GetAssignmentGradeSummaryAsync(Guid sessionId, Guid assignmentId, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomExerciseResultsDto> PublishExerciseResultsAsync(Guid sessionId, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomActivityRankingDto> PublishActivityRankingAsync(Guid sessionId, Guid activityId, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<TeacherPuzzleTopicDto>> ListAvailablePuzzleTopicsAsync(Guid sessionId, string difficulty, Guid teacherUserId, CancellationToken ct);
+    Task<IReadOnlyCollection<TeacherPuzzleDto>> ListAvailablePuzzlesAsync(Guid sessionId, Guid topicId, string difficulty, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomAssignmentDto> CreateAssignmentAsync(Guid sessionId, CreateClassroomAssignmentRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomAssignmentDto> CreatePgnAssignmentAsync(Guid sessionId, CreateClassroomPgnAssignmentRequest request, Guid teacherUserId, CancellationToken ct);
+    Task<ClassroomAssignmentAttemptResultDto> UpdateAssignmentAttemptFeedbackAsync(Guid sessionId, Guid assignmentId, Guid attemptId, UpdateClassroomAssignmentAttemptFeedbackRequest request, Guid teacherUserId, CancellationToken ct);
+}

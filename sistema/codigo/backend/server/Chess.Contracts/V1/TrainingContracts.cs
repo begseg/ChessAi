@@ -1,0 +1,25 @@
+namespace Chess.Contracts.V1;
+
+public sealed record TrainingPuzzleDto(Guid Id, Guid TopicId, string TopicName, string Code, string Name, string Description, string? Fen, string InitialMove, string Hint, int SortOrder, string Mode, string Difficulty, int AttemptCount, int MaximumAttempts, bool IsSolved, string? ReviewSolution);
+public sealed record TrainingDifficultyCountDto(string Difficulty, int Count);
+public sealed record TrainingTopicDto(Guid Id, string Code, string Name, string Description, string? IconUrl, int SortOrder, int ExerciseCount);
+public sealed record SubmitTrainingPuzzleAttemptRequest(string Answer, Guid? CommandId = null);
+public sealed record TrainingPuzzleAttemptDto(Guid PuzzleId, int AttemptNumber, bool IsCorrect, DateTimeOffset SubmittedAtUtc);
+public sealed record ValidateTrainingPuzzleStepRequest(string Answer);
+public sealed record TrainingPuzzleStepDto(bool IsAccepted, IReadOnlyCollection<string> AutomaticMoves, bool IsComplete);
+public sealed record TrainingProgressDto(int AvailablePuzzles, int SolvedPuzzles, int AttemptsUsed, int Score, IReadOnlyCollection<TrainingTopicProgressDto> Topics);
+public sealed record TrainingTopicProgressDto(Guid TopicId, string TopicName, int AvailablePuzzles, int SolvedPuzzles);
+public sealed record SaveBattleRushConfigurationRequest(int DurationMinutes, int TargetExercises, int MaximumErrors, long? ExpectedRevision = null);
+public sealed record BattleRushConfigurationDto(Guid Id, int DurationMinutes, int TargetExercises, int MaximumErrors, bool IsActive, DateTimeOffset UpdatedAtUtc, long Revision);
+public sealed record CreateBattleRushRequest(Guid OpponentUserId, string Difficulty, string Origin, Guid? CommandId = null, int? DurationMinutes = null, int? TargetExercises = null, int? MaximumErrors = null);
+public sealed record SubmitBattleRushAttemptRequest(Guid PuzzleId, string Answer);
+public sealed record BattleRushPuzzleDto(Guid Id, string TopicName, string Code, string Name, string Description, string? Fen, string InitialMove, string Hint, int SortOrder);
+public sealed record BattleRushDto(Guid Id, Guid ChallengerUserId, Guid OpponentUserId, string Difficulty, string Origin, string Status, int DurationMinutes, int TargetExercises, int MaximumErrors, DateTimeOffset CreatedAtUtc, DateTimeOffset? StartedAtUtc, DateTimeOffset? EndsAtUtc, DateTimeOffset? FinishedAtUtc, Guid? WinnerUserId, int ChallengerCorrectAnswers, int OpponentCorrectAnswers, int ChallengerErrors, int OpponentErrors, IReadOnlyCollection<BattleRushPuzzleDto> Puzzles);
+public sealed record BattleRushAttemptResultDto(BattleRushDto Battle, Guid PuzzleId, bool IsCorrect, DateTimeOffset SubmittedAtUtc);
+public sealed record AdminBattleRushDto(Guid Id, string ChallengerName, string OpponentName, string Difficulty, string Origin, string Status, int DurationMinutes, int TargetExercises, int MaximumErrors, DateTimeOffset CreatedAtUtc, DateTimeOffset? StartedAtUtc, DateTimeOffset? EndsAtUtc, DateTimeOffset? FinishedAtUtc, Guid? WinnerUserId, int ChallengerCorrectAnswers, int OpponentCorrectAnswers, int ChallengerErrors, int OpponentErrors, int AttemptCount);
+public sealed record CreateRushRequest(string Difficulty, Guid? CommandId = null, string? Mode = null, int? DurationMinutes = null);
+public sealed record SubmitRushAttemptRequest(Guid PuzzleId, string Answer);
+public sealed record RushPuzzleDto(Guid Id, string TopicName, string Code, string Name, string Description, string? Fen, string InitialMove, string Hint, int SortOrder);
+public sealed record RushDto(Guid Id, string Difficulty, string Mode, string Status, int DurationMinutes, int TargetExercises, int MaximumErrors, int CorrectAnswers, int Errors, DateTimeOffset StartedAtUtc, DateTimeOffset EndsAtUtc, DateTimeOffset? FinishedAtUtc, IReadOnlyCollection<RushPuzzleDto> Puzzles);
+public sealed record RushAttemptResultDto(RushDto Rush, Guid PuzzleId, bool IsCorrect, DateTimeOffset SubmittedAtUtc);
+public sealed record RushRecordDto(Guid RushId, string Difficulty, int CorrectAnswers, int Errors, int TargetExercises, int DurationMinutes, DateTimeOffset FinishedAtUtc);

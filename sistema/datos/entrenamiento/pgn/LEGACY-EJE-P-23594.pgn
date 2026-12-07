@@ -1,0 +1,12 @@
+[Event "Chess Puzzle Organizer"]
+[Site "Local"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[SetUp "1"]
+[FEN "r3k2r/p1p2pp1/1p2p2p/3nP3/2BP1B2/q4Q1P/5PP1/1R3RK1 b kq - 0 18"]
+
+18... Qxf3 19. gxf3 Nxf4 *
+

@@ -1,0 +1,313 @@
+/*
+ * Port of the final responsive rules from the read-only Legacy templates:
+ *   Chess/ChessLogin/ChessLogin.css
+ *   Chess/ChessRegister/ChessRegister.css
+ *
+ * Global primitives remain in index.css (the equivalent of ChessGlobal.css).
+ * This file is deliberately imported by LoginPage so Login and Register keep
+ * their page-specific cascade after those global primitives.
+ */
+/* ChessLogin.css paints the identity background on xt-cont-main and reserves
+   xt-cont-body for the form card.  Do not stack the generic frontoffice
+   particle layer or a second radial background over that template. */
+.auth-route-shell { --cf-shell-background: #020a10; }
+.auth-route-shell::before,
+.auth-route-shell::after,
+.auth-route-shell .cf-template-main::before,
+.auth-route-shell .cf-auth-template-body::before { content: none; }
+.auth-route-shell .cf-template-main {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(54, 197, 107, .14), transparent 34rem),
+    radial-gradient(circle at 86% 72%, rgba(216, 166, 59, .10), transparent 32rem),
+    #020a10;
+}
+.auth-route-shell .auth-page--login.xt-bodyx,
+.auth-route-shell .auth-page--register.xt-bodyx { background: transparent; }
+
+/* ChessLogin.css / ChessRegister.css define an authentication header that is
+   independent from the public-site header.  Keep it isolated so the public
+   navigation's larger mark and centered menu can never leak into Login or
+   Registro. */
+.auth-route-shell .cf-header-auth {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10080;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+  background: rgba(4, 13, 20, .86);
+  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, .26);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.auth-route-shell .cf-header-auth .cf-header-inner {
+  width: calc(100% - 30px);
+  max-width: none;
+  min-height: var(--cf-header-height);
+  height: var(--cf-header-height);
+  margin: 0 auto;
+  padding: 0;
+}
+.auth-route-shell .cf-header-auth .cf-auth-brand { gap: var(--cf-global-header-brand-gap); transform: none; }
+.auth-route-shell .cf-header-auth .cf-brand-mark {
+  width: var(--cf-global-header-brand-mark);
+  height: var(--cf-global-header-brand-mark);
+  border-width: 2px;
+  border-radius: 12px;
+}
+.auth-route-shell .cf-header-auth .cf-brand-text { font-size: var(--cf-global-header-brand-text); }
+.auth-route-shell .cf-header-auth .cf-auth-back {
+  min-width: 124px;
+  min-height: 42px;
+  height: 42px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+.auth-page--login.xt-bodyx,
+.auth-page--register.xt-bodyx {
+  --cf-auth-card-width: 34rem;
+  --cf-auth-shell-max: 76rem;
+  --cf-auth-gutter: clamp(1rem, 4vw, 3rem);
+  --cf-auth-layout-revision: 20261117;
+  min-height: calc(100dvh - 7.8rem);
+  padding: clamp(2.4rem, 5vw, 4.8rem) var(--cf-auth-gutter) clamp(3rem, 6vw, 6rem);
+  overflow-x: hidden;
+}
+
+.auth-page--login .xt-auth-shell,
+.auth-page--register .xt-auth-shell { width: min(100%, var(--cf-auth-shell-max)); grid-template-columns: minmax(0, 1fr) minmax(0, var(--cf-auth-card-width)); gap: clamp(2rem, 4vw, 3.5rem); }
+.auth-page--login .xt-auth-copy h1,
+.auth-page--register .xt-auth-copy h1 { max-width: 38rem; font-size: clamp(3.35rem, 5vw, 5.25rem); line-height: 1.02; }
+.auth-page--login .xt-auth-copy > p,
+.auth-page--register .xt-auth-copy > p { max-width: 36rem; font-size: clamp(1rem, 1.25vw, 1.18rem); line-height: 1.55; }
+.auth-page--login .auth-highlights,
+.auth-page--register .auth-highlights { max-width: 34rem; gap: .8rem; }
+.auth-page--login .auth-highlights span,
+.auth-page--register .auth-highlights span { padding: .95rem; font-size: clamp(.78rem, .85vw, .9rem); }
+.auth-page--login .auth-highlights strong,
+.auth-page--register .auth-highlights strong { font-size: clamp(1.05rem, 1.2vw, 1.25rem); }
+.auth-page--login .xt-cont-body,
+.auth-page--register .xt-cont-body { width: min(100%, var(--cf-auth-card-width)) !important; min-width: 0; margin-inline: auto; padding: clamp(2rem, 3vw, 2.65rem) clamp(1.5rem, 3vw, 2.35rem) !important; gap: clamp(1rem, 1.5vw, 1.35rem) !important; border-radius: 1rem !important; }
+.auth-page--login .xt-title,
+.auth-page--register .xt-title { font-size: clamp(2.35rem, 3.2vw, 3.35rem) !important; }
+.auth-page--login .xt-auth-subtitle,
+.auth-page--register .xt-auth-subtitle { display: block !important; margin-top: -.55rem !important; font-size: clamp(.92rem, 1.1vw, 1.05rem); line-height: 1.45; }
+.auth-page--login .cf-google-button-wrap,
+.auth-page--login .cf-social-button,
+.auth-page--register .cf-google-button-wrap,
+.auth-page--register .cf-social-button { min-height: 3.7rem !important; height: 3.7rem !important; border-radius: .85rem !important; }
+.auth-page--login .cf-social-button,
+.auth-page--register .cf-social-button { gap: .8rem; padding-inline: 1rem; font-size: clamp(.95rem, 1.1vw, 1.08rem) !important; line-height: 1.1; }
+.auth-page--login .cf-google-icon,
+.auth-page--register .cf-google-icon { width: 2.15rem !important; height: 2.15rem !important; font-size: 1.15rem !important; }
+.auth-page--login .auth-form input,
+.auth-page--register .auth-form input { height: 3.55rem !important; min-height: 3.55rem !important; padding: .85rem 1rem !important; font-size: clamp(.95rem, 1vw, 1.05rem) !important; }
+.auth-page--login .auth-submit,
+.auth-page--register .auth-submit { min-width: 12rem !important; min-height: 3.45rem !important; height: 3.45rem !important; padding-inline: 1.4rem !important; font-size: clamp(.98rem, 1vw, 1.08rem) !important; }
+.auth-page--login .auth-switch,
+.auth-page--register .auth-switch { font-size: clamp(.82rem, .95vw, .92rem) !important; line-height: 1.35; }
+
+/* Desktop measurements observed from ChessLogin at 1280×720.  These values
+   remain in pixels because they are the legacy template's rendered contract,
+   not a design approximation. */
+@media (min-width: 65.0625rem) {
+  .auth-route-shell .cf-unified-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10080;
+  }
+  .auth-route-shell .cf-unified-header .cf-header-inner {
+    min-height: var(--cf-header-height);
+    height: var(--cf-header-height);
+  }
+  .auth-route-shell .cf-template-main { padding-top: var(--cf-header-height); }
+  .auth-page--login.xt-bodyx,
+  .auth-page--register.xt-bodyx {
+    min-height: calc(100dvh - var(--cf-header-height));
+    padding: 48px 30px 60px;
+  }
+  .auth-page--login .xt-auth-shell,
+  .auth-page--register .xt-auth-shell {
+    width: 760px;
+    grid-template-columns: 325px 400px;
+    gap: 35px;
+  }
+  .auth-page--login .xt-cont-body,
+  .auth-page--register .xt-cont-body {
+    width: 400px !important;
+    padding: 26.5px 23.5px !important;
+    gap: 13.5px !important;
+  }
+  .auth-page--login .auth-brand,
+  .auth-page--register .auth-brand { display: none; }
+  .auth-page--login .auth-form,
+  .auth-page--register .auth-form { gap: 13px; }
+  .auth-page--login .auth-form label,
+  .auth-page--register .auth-form label { gap: 0; }
+  .auth-page--login .auth-form label > .xt-login-input,
+  .auth-page--register .auth-form label > .xt-login-input {
+    min-height: 35.5px;
+    height: 35.5px;
+  }
+}
+
+@media (min-width: 90rem) and (max-width: 159.9375rem) {
+  .auth-page--login.xt-bodyx,
+  .auth-page--register.xt-bodyx { --cf-auth-card-width: 39rem; --cf-auth-shell-max: 88rem; padding-block: clamp(3.8rem, 5vw, 5.4rem) clamp(4.5rem, 6vw, 6.5rem); }
+  /* The long ChessFace word must remain inside its copy column.  Reserve a
+     real 7rem gutter before the form instead of relying on the remaining
+     free grid track, which allowed the wordmark-sized heading to visually
+     touch the card at full desktop width. */
+  .auth-page--login .xt-auth-shell,
+  .auth-page--register .xt-auth-shell {
+    grid-template-columns: minmax(0, 42rem) minmax(0, 39rem);
+    gap: 7rem;
+  }
+  .auth-page--login .xt-auth-copy h1,
+  .auth-page--register .xt-auth-copy h1 { max-width: 38rem; font-size: clamp(4.4rem, 5.2vw, 6rem); }
+  .auth-page--login .xt-auth-copy > p,
+  .auth-page--register .xt-auth-copy > p { max-width: 42rem; font-size: 1.25rem; }
+  .auth-page--login .xt-cont-body,
+  .auth-page--register .xt-cont-body { padding: 3rem 3.1rem !important; gap: 1.5rem !important; }
+  .auth-page--login .xt-title,
+  .auth-page--register .xt-title { font-size: 3.8rem !important; }
+}
+
+@media (min-width: 160rem) {
+  .auth-page--login.xt-bodyx,
+  .auth-page--register.xt-bodyx { --cf-auth-card-width: 42rem; --cf-auth-shell-max: 96rem; --cf-auth-gutter: 4rem; padding-block: 6rem 7rem; }
+}
+
+@media (min-width: 48rem) and (max-width: 65rem) {
+  .auth-page--login.xt-bodyx,
+  .auth-page--register.xt-bodyx { --cf-auth-card-width: 36rem; --cf-auth-shell-max: 36rem; --cf-auth-gutter: clamp(1.4rem, 4vw, 2.2rem); align-items: center; justify-content: center; padding-block: clamp(2.8rem, 6vw, 4.2rem) clamp(3rem, 6vw, 4.5rem); overflow-y: auto; }
+  .auth-page--login .xt-auth-shell,
+  .auth-page--register .xt-auth-shell { grid-template-columns: 1fr; gap: 0; justify-items: center; }
+  .auth-page--login .xt-auth-copy,
+  .auth-page--register .xt-auth-copy { display: none !important; }
+}
+
+@media (max-width: 48rem) {
+  .auth-route-shell .cf-header-auth .cf-header-inner {
+    width: calc(100% - .6rem);
+    max-width: none;
+    min-height: var(--cf-header-height);
+    height: var(--cf-header-height);
+  }
+  .auth-route-shell .cf-header-auth .cf-auth-brand { gap: var(--cf-global-header-brand-gap); }
+  .auth-route-shell .cf-header-auth .cf-brand-mark {
+    width: var(--cf-global-header-brand-mark);
+    height: var(--cf-global-header-brand-mark);
+    border-width: 1px;
+    border-radius: 6px;
+  }
+  .auth-route-shell .cf-header-auth .cf-brand-text { font-size: var(--cf-global-header-brand-text); }
+  .auth-route-shell .cf-header-auth .cf-auth-back {
+    min-width: 55px;
+    min-height: 25.5px;
+    height: 25.5px;
+    padding: 0 8.5px;
+    font-size: 8.6px;
+  }
+}
+
+/*
+ * The legacy template changes to its single-column identity composition before
+ * the generic public-header breakpoint.  This is intentionally scoped to the
+ * identity routes: applying the 44px mobile public header here was the reason
+ * Login rendered a 522px card at the top of the viewport instead of the
+ * centered 390px legacy panel.
+ */
+@media (min-width: 48rem) and (max-width: 65rem) {
+  .auth-route-shell .cf-unified-header .cf-header-inner {
+    width: min(100% - 2.4rem, 124rem);
+    min-height: var(--cf-header-height);
+    height: var(--cf-header-height);
+  }
+  .auth-route-shell .cf-template-main { padding-top: var(--cf-header-height); }
+  .auth-route-shell .cf-auth-back {
+    min-width: 90px;
+    min-height: 38px;
+    height: 38px;
+    padding-inline: 15px;
+    font-size: 14px;
+  }
+  .auth-page--login.xt-bodyx,
+  .auth-page--register.xt-bodyx {
+    min-height: calc(100dvh - var(--cf-header-height));
+    padding: 30px 13px 50px;
+  }
+  .auth-page--login .xt-auth-shell,
+  .auth-page--register .xt-auth-shell { width: min(100%, 390px); }
+  .auth-page--login .xt-cont-body,
+  .auth-page--register .xt-cont-body {
+    width: 390px !important;
+    box-sizing: border-box;
+    padding: 28px 23px !important;
+    gap: 0 !important;
+  }
+  .auth-page--login .auth-brand,
+  .auth-page--register .auth-brand { display: none; }
+  .auth-page--login .xt-title,
+  .auth-page--register .xt-title { font-size: 28px !important; }
+  .auth-page--login .xt-auth-subtitle,
+  .auth-page--register .xt-auth-subtitle { font-size: 10px; }
+  .auth-page--login .auth-form,
+  .auth-page--register .auth-form { gap: 12px !important; }
+  .auth-page--login .auth-form label,
+  .auth-page--register .auth-form label { gap: 0; }
+  .auth-page--login .auth-form label > .xt-login-input,
+  .auth-page--register .auth-form label > .xt-login-input {
+    min-height: 34px;
+    height: 34px;
+  }
+  .auth-page--login .auth-separator,
+  .auth-page--register .auth-separator { margin: 0 !important; }
+  .auth-page--login .cf-google-button-wrap,
+  .auth-page--login .cf-social-button,
+  .auth-page--register .cf-google-button-wrap,
+  .auth-page--register .cf-social-button { min-height: 3.6rem !important; height: 3.6rem !important; }
+  .auth-page--login .auth-form input,
+  .auth-page--register .auth-form input { min-height: 34px !important; height: 34px !important; padding: 8px 10px !important; font-size: 10px !important; }
+  .auth-page--login .auth-submit,
+  .auth-page--register .auth-submit { min-height: 34px !important; height: 34px !important; font-size: 10px !important; }
+  .auth-page--login .auth-switch,
+  .auth-page--register .auth-switch { margin: 0 !important; font-size: 10px !important; }
+}
+
+@media (min-width: 65.0625rem) and (max-width: 70rem) {
+  .auth-page--login.xt-bodyx,
+  .auth-page--register.xt-bodyx { --cf-auth-card-width: 33rem; --cf-auth-shell-max: 70rem; padding-top: clamp(3rem, 5vw, 4rem); }
+  .auth-page--login .xt-auth-copy h1,
+  .auth-page--register .xt-auth-copy h1 { font-size: clamp(3.2rem, 4.8vw, 4.2rem); }
+}
+
+@media (max-width: 47.9375rem) {
+  .auth-page--login.xt-bodyx,
+  .auth-page--register.xt-bodyx { --cf-auth-card-width: 34rem; --cf-auth-gutter: clamp(.8rem, 4vw, 1rem); min-height: calc(100dvh - 4.8rem - env(safe-area-inset-top, 0px)); padding: clamp(1.2rem, 5dvh, 2rem) var(--cf-auth-gutter) calc(1.6rem + env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
+  .auth-page--login.xt-bodyx::before,.auth-page--login.xt-bodyx::after,
+  .auth-page--register.xt-bodyx::before,.auth-page--register.xt-bodyx::after,
+  .auth-page--login .xt-auth-copy,.auth-page--register .xt-auth-copy,
+  .auth-page--login .xt-auth-subtitle,.auth-page--register .xt-auth-subtitle { display: none !important; }
+  .auth-page--login .xt-auth-shell,
+  .auth-page--register .xt-auth-shell { width: min(100%, var(--cf-auth-card-width)); grid-template-columns: 1fr; gap: 0; }
+  .auth-page--login .xt-cont-body,
+  .auth-page--register .xt-cont-body { width: min(100%, var(--cf-auth-card-width)) !important; padding: 1.15rem .95rem 1.2rem !important; gap: .75rem !important; border-radius: .85rem !important; }
+  .auth-page--login .xt-title,
+  .auth-page--register .xt-title { font-size: clamp(1.7rem, 7vw, 2.15rem) !important; }
+  .auth-page--login .cf-google-button-wrap,.auth-page--login .cf-social-button,
+  .auth-page--register .cf-google-button-wrap,.auth-page--register .cf-social-button { height: 3.05rem !important; min-height: 3.05rem !important; border-radius: .72rem !important; }
+  .auth-page--login .cf-social-button,
+  .auth-page--register .cf-social-button { gap: .55rem; padding-inline: .75rem; font-size: clamp(.82rem, 3.7vw, .95rem) !important; }
+  .auth-page--login .cf-google-icon,
+  .auth-page--register .cf-google-icon { width: 1.75rem !important; height: 1.75rem !important; font-size: .95rem !important; }
+  .auth-page--login .auth-form input,
+  .auth-page--register .auth-form input { height: 3.05rem !important; min-height: 3.05rem !important; padding: .7rem .9rem !important; font-size: .95rem !important; }
+  .auth-page--login .auth-submit,
+  .auth-page--register .auth-submit { width: min(100%, 15.5rem) !important; min-width: 0 !important; height: 3.1rem !important; min-height: 3.1rem !important; font-size: .95rem !important; }
+  .auth-page--register .auth-fields-row,
+  .auth-page--register .xt-row { grid-template-columns: 1fr !important; gap: .65rem; }
+  .auth-page--login .auth-switch,
+  .auth-page--register .auth-switch { font-size: .82rem !important; line-height: 1.32; }
+}

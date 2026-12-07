@@ -1,0 +1,48 @@
+{
+  "name": "chess-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run prepare:stockfish && vite",
+    "prepare:stockfish": "node scripts/prepare-stockfish-assets.mjs",
+    "build": "npm run prepare:stockfish && tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:cons09": "playwright test cons09-frontoffice-visual.spec.ts && vitest run src/layouts/PublicLayout.test.tsx src/components/FeedbackDialog.test.tsx src/components/RouteLoadFailure.test.tsx src/routes/PasswordRecoveryPage.test.tsx src/routes/LoginPage.test.tsx src/routes/RegisterPage.test.tsx src/routes/BattlePage.test.tsx src/routes/BattlePageVisualContract.test.ts src/routes/AdminBoardAppearancePage.test.tsx src/features/chess/SharedChessBoard.test.tsx src/routes/GameReplayPage.test.tsx src/routes/GameReplayPageVisualContract.test.ts src/routes/AcademyOfferingDetailPage.test.tsx src/routes/TournamentDetailsPage.test.tsx src/routes/PaymentsPage.test.tsx src/routes/LessonDetailPage.test.tsx src/routes/LessonDetailPageVisualContract.test.ts src/routes/TrainingPuzzlePage.test.tsx src/routes/TrainingPuzzlePageVisualContract.test.ts",
+    "test:responsive-all": "playwright test responsive-all-surfaces.spec.ts && vitest run src/ResponsiveVisualContract.test.ts src/layouts/PublicLayout.test.tsx src/layouts/AdminLayout.test.tsx",
+    "test:pvp": "pwsh -NoProfile -File ../../scripts/verify-pvp-parity.ps1",
+    "benchmark:stockfish": "node scripts/benchmark-stockfish.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
+    "@microsoft/signalr": "^10.0.11",
+    "@reduxjs/toolkit": "^2.13.0",
+    "axios": "^1.21.0",
+    "chess.js": "^1.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.5",
+    "stockfish": "19.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "jsdom": "^30.1.3",
+    "oxlint": "^1.89.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "Server": "ftp.example.com",
+  "Username": "CHANGE_ME",
+  "Password": "CHANGE_ME",
+  "RemotePath": "/",
+  "EnableSsl": false
+}

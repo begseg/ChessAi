@@ -1,0 +1,12 @@
+[Event "Chess Puzzle Organizer"]
+[Site "Local"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/8/7P/2n5/2K3P1/p1N5/1k6 b - - 0 63"]
+
+63... Ne3 64. Nxe3 a1=Q+ *
+

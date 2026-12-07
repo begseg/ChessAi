@@ -1,0 +1,13 @@
+[Event "Chess Puzzle Organizer"]
+[Site "Local"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/k5p1/np1p1p1p/pB1P1P1P/P2K4/2P3P1/8 w - - 11 46"]
+
+46. Bxa5 Kxa5 47. Kc3 b4+ 48. axb4+ Kb5 49. g3 a3 50. Kb3 a2 51. Kxa2 Kxb4 52.
+Kb2 Kc4 53. c3 Kd3 54. Kb3 *
+
