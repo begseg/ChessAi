@@ -5,21 +5,21 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "server", "server", "{DAD03CFC-D5FA-AC94-41C7-9ABAB326F09E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Domain", "server\Chess.Domain\Chess.Domain.csproj", "{B9CEC8DF-1D15-43CA-9CD6-B89F1BEDFB4B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Domain", "sistema\codigo\backend\server\Chess.Domain\Chess.Domain.csproj", "{B9CEC8DF-1D15-43CA-9CD6-B89F1BEDFB4B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Contracts", "server\Chess.Contracts\Chess.Contracts.csproj", "{E80C6798-8BF4-46DE-9A07-1C55C11C40E1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Contracts", "sistema\codigo\backend\server\Chess.Contracts\Chess.Contracts.csproj", "{E80C6798-8BF4-46DE-9A07-1C55C11C40E1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Application", "server\Chess.Application\Chess.Application.csproj", "{85F228BB-4629-4F90-9F4D-BAA644DB0823}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Application", "sistema\codigo\backend\server\Chess.Application\Chess.Application.csproj", "{85F228BB-4629-4F90-9F4D-BAA644DB0823}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Infrastructure", "server\Chess.Infrastructure\Chess.Infrastructure.csproj", "{6B6DC190-8418-4EB3-A591-AE45BD5EFE4B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Infrastructure", "sistema\codigo\backend\server\Chess.Infrastructure\Chess.Infrastructure.csproj", "{6B6DC190-8418-4EB3-A591-AE45BD5EFE4B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Api", "server\Chess.Api\Chess.Api.csproj", "{47C94AD2-ECBF-4511-86AF-6103FAD61BBA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Api", "sistema\codigo\backend\server\Chess.Api\Chess.Api.csproj", "{47C94AD2-ECBF-4511-86AF-6103FAD61BBA}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Domain.Tests", "tests\Chess.Domain.Tests\Chess.Domain.Tests.csproj", "{0279DCEB-ADCC-41D5-86FA-FF153C727A98}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Domain.Tests", "sistema\codigo\pruebas\tests\Chess.Domain.Tests\Chess.Domain.Tests.csproj", "{0279DCEB-ADCC-41D5-86FA-FF153C727A98}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Api.IntegrationTests", "tests\Chess.Api.IntegrationTests\Chess.Api.IntegrationTests.csproj", "{0135E17F-F5DB-462D-909E-1456CB24E62F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Api.IntegrationTests", "sistema\codigo\pruebas\tests\Chess.Api.IntegrationTests\Chess.Api.IntegrationTests.csproj", "{0135E17F-F5DB-462D-909E-1456CB24E62F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

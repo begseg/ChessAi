@@ -56,6 +56,20 @@ ops/publish/*.local.json
 /output/
 /evidence/
 
+# Public repository scope: only executable/test source code and the root
+# build contract are versioned. Documentation, inventories, migration
+# evidence, local datasets and auxiliary workspace tooling remain local.
+/*
+!/.editorconfig
+!/.gitignore
+!/ChessModern.sln
+!/Directory.Build.props
+!/dotnet-tools.json
+!/global.json
+!/sistema/
+/sistema/*
+!/sistema/codigo/
+
 # Canonical workspace: source lives under sistema/. These root entries are
 # local compatibility junctions and must not duplicate the same content.
 /apps/
