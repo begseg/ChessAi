@@ -1,4 +1,5 @@
-import { useEffect, useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -23,6 +24,8 @@ export function LoginPage() {
   const [submitError, setSubmitError] = useState<string | null>(null)
   const emailErrorId = useId()
   const passwordErrorId = useId()
+  const recoveryTriggerRef = useRef<HTMLButtonElement>(null)
+  const recoverySendingRef = useRef(false)
   const auth = useAppSelector((state) => state.auth)
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
@@ -51,6 +54,21 @@ export function LoginPage() {
     if (!auth.user) return
     navigate(returnPath, { replace: true })
   }, [auth.user, navigate, returnPath])
+  useEffect(() => { recoverySendingRef.current = recoverySending }, [recoverySending])
+  useEffect(() => {
+    if (!recoveryOpen) return
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !recoverySendingRef.current) setRecoveryOpen(false)
+    }
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', closeOnEscape)
+      recoveryTriggerRef.current?.focus()
+    }
+  }, [recoveryOpen])
 
   const updateEmail = (value: string) => {
     setEmail(value)
@@ -122,11 +140,12 @@ export function LoginPage() {
         <label><span className="auth-field-label">Contraseña</span><div className="xt-password-container xt-login-input"><input type={passwordVisible ? 'text' : 'password'} placeholder="Contraseña" autoComplete="current-password" minLength={3} value={password} onChange={(event) => updatePassword(event.target.value)} aria-invalid={Boolean(fieldErrors.password)} aria-describedby={fieldErrors.password ? passwordErrorId : undefined} required /><button className="auth-password-toggle" type="button" aria-label={passwordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={passwordVisible} onClick={() => setPasswordVisible((visible) => !visible)}><FontAwesomeIcon icon={passwordVisible ? faEyeSlash : faEye} /></button></div>{fieldErrors.password && <small id={passwordErrorId} className="auth-field-error" role="alert">{fieldErrors.password}</small>}</label>
         {submitError && <p className="auth-server-error" role="alert">{submitError}</p>}
         <div className="xt-btn-log"><button className="button button-green auth-submit" type="submit" disabled={auth.status === 'loading'}>{auth.status === 'loading' ? 'Ingresando…' : 'Ingresar'}</button></div>
-        <p className="auth-switch"><button className="auth-inline-button" type="button" onClick={openRecovery}>¿Olvidaste tu contraseña?</button></p>
+        <p className="auth-switch"><button ref={recoveryTriggerRef} className="auth-inline-button" type="button" onClick={openRecovery}>¿Olvidaste tu contraseña?</button></p>
         <p className="auth-switch">¿Aún no tienes cuenta? <Link to="/registro">Regístrate gratis</Link></p>
       </form>
-      {recoveryOpen && <div className="auth-recovery-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeRecovery() }}>
+      {recoveryOpen && typeof document !== 'undefined' && createPortal(<div className="auth-recovery-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeRecovery() }}>
         <section className="auth-recovery-dialog" role="dialog" aria-modal="true" aria-labelledby="login-recovery-title">
+          <button className="auth-recovery-dialog-close" type="button" aria-label="Cerrar recuperación de contraseña" onClick={closeRecovery} disabled={recoverySending}>×</button>
           <h3 id="login-recovery-title">Recuperar contraseña</h3>
           <p>Ingresa tu correo electrónico para recibir un enlace de recuperación.</p>
           <form onSubmit={submitRecovery} aria-busy={recoverySending}>
@@ -136,7 +155,7 @@ export function LoginPage() {
             <footer><button className="button button-secondary" type="button" onClick={closeRecovery} disabled={recoverySending}>Cancelar</button><button className="button button-green" type="submit" disabled={recoverySending}>{recoverySending ? 'Procesando…' : 'Enviar'}</button></footer>
           </form>
         </section>
-      </div>}
+      </div>, document.body)}
     </AuthFrame>
   )
 }

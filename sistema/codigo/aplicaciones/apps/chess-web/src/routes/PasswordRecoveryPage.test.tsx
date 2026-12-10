@@ -28,16 +28,33 @@ describe('PasswordRecovery pages', () => {
 
     expect(screen.getByText('El enlace de restablecimiento no incluye un token válido.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Solicita uno nuevo' })).toHaveAttribute('href', '/recuperar-cuenta')
-    expect(screen.getByPlaceholderText('Token de restablecimiento')).toBeInTheDocument()
+    expect(screen.queryByPlaceholderText('Token de restablecimiento')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Actualizar contraseña' })).toBeDisabled()
   })
 
   it('muestra requisitos de nueva contraseña y permite revelar su contenido', () => {
     const { container } = render(<MemoryRouter initialEntries={['/restablecer-contrasena?token=local-token']}><FeedbackProvider><PasswordRecoveryResetPage /></FeedbackProvider></MemoryRouter>)
 
+    expect(screen.queryByText('Token de restablecimiento')).not.toBeInTheDocument()
+    expect(screen.queryByDisplayValue('local-token')).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Requisitos de contraseña')).toHaveTextContent('Al menos 2 símbolos')
+    expect(screen.getByLabelText('Confirmar nueva contraseña')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Actualizar contraseña' })).toBeDisabled()
     const password = container.querySelector<HTMLInputElement>('#password-reset-new')!
     fireEvent.change(password, { target: { value: 'Nueva123!!' } })
     expect(screen.getByLabelText('Requisitos de contraseña')).toHaveTextContent('Al menos 2 símbolos')
     fireEvent.click(screen.getByRole('button', { name: 'Mostrar contraseña' }))
     expect(password).toHaveAttribute('type', 'text')
+    fireEvent.change(screen.getByLabelText('Confirmar nueva contraseña'), { target: { value: 'Nueva123!!' } })
+    expect(screen.getByRole('button', { name: 'Actualizar contraseña' })).toBeEnabled()
+  })
+
+  it('no envía contraseñas diferentes', () => {
+    render(<MemoryRouter initialEntries={['/restablecer-contrasena?token=local-token']}><FeedbackProvider><PasswordRecoveryResetPage /></FeedbackProvider></MemoryRouter>)
+
+    fireEvent.change(screen.getByPlaceholderText('Nueva contraseña'), { target: { value: 'Nueva123!!' } })
+    fireEvent.change(screen.getByLabelText('Confirmar nueva contraseña'), { target: { value: 'Distinta123!!' } })
+    expect(screen.getByRole('button', { name: 'Actualizar contraseña' })).toBeDisabled()
+    expect(resetPassword).not.toHaveBeenCalled()
   })
 })

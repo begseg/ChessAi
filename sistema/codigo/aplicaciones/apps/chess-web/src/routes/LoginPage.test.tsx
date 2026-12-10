@@ -65,4 +65,21 @@ describe('AuthFrame', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Si existe una cuenta activa')
     expect(requestPasswordReset).toHaveBeenCalledWith('jugador@example.test')
   })
+
+  it('presenta la recuperación sobre la aplicación y permite cerrarla con sus acciones accesibles', () => {
+    render(<Provider store={store}><MemoryRouter><FeedbackProvider><LoginPage /></FeedbackProvider></MemoryRouter></Provider>)
+
+    const trigger = screen.getByRole('button', { name: '¿Olvidaste tu contraseña?' })
+    fireEvent.click(trigger)
+
+    const dialog = screen.getByRole('dialog', { name: 'Recuperar contraseña' })
+    expect(dialog.parentElement?.parentElement).toBe(document.body)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: 'Recuperar contraseña' })).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+
+    fireEvent.click(trigger)
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar recuperación de contraseña' }))
+    expect(screen.queryByRole('dialog', { name: 'Recuperar contraseña' })).not.toBeInTheDocument()
+  })
 })

@@ -11238,3 +11238,27 @@ La siguiente modificación del repositorio debe añadir una nueva entrada fechad
 - Los archivos locales `client_secret*.json` y `App_Data/DataProtection-Keys` quedaron explícitamente fuera del índice.
 - No se modificó, copió ni publicó el árbol legacy ni sus bases de datos.
 
+## 2026-12-10 — Recuperación de contraseña presentada como modal global
+
+- El formulario **Recuperar contraseña** dejó de renderizarse dentro de la tarjeta de acceso y se monta mediante un portal sobre `document.body`, evitando que los límites visuales del login conviertan el diálogo en contenido incrustado.
+- El modal bloquea el desplazamiento del fondo mientras está abierto, conserva el envío y los mensajes de validación existentes, permite cerrar mediante `X`, **Cancelar**, clic en el fondo o `Escape`, y devuelve el foco a **¿Olvidaste tu contraseña?**.
+- Se mantuvo el comportamiento seguro que no revela si el correo ingresado corresponde a una cuenta existente.
+- Evidencia: `LoginPage.test.tsx` aprobó **6/6**, el build TypeScript/Vite terminó correctamente con **309 módulos** y la comprobación visual en `http://localhost:5080/login` confirmó el diálogo centrado sobre toda la ventana.
+- No hubo migración ni modificación de datos; legacy y sus bases permanecieron estrictamente en sólo lectura. El artefacto web local quedó actualizado en `Chess.Api/wwwroot` y no se realizó publicación externa.
+
+## 2026-12-10 — Política visible y confirmación de nueva contraseña
+
+- El correo de recuperación informa que el enlace vence en 30 minutos, es de un solo uso, no debe compartirse y nunca se solicitará la contraseña por correo; también resume las cuatro reglas vigentes de contraseña.
+- La pantalla **Nueva contraseña** muestra esas reglas antes de escribir y actualiza su cumplimiento en tiempo real. Se añadió **Confirmar nueva contraseña** con control de visibilidad independiente.
+- **Actualizar contraseña** permanece deshabilitado hasta que la contraseña cumpla toda la política y ambos valores coincidan; el servidor conserva la validación autoritativa y el token continúa oculto en la interfaz.
+- Evidencia: pruebas focalizadas de identidad **10/10**, build TypeScript/Vite correcto con **309 módulos**, compilación de `Chess.Infrastructure` con **0 errores/0 advertencias** y comprobación visual local de requisitos, confirmación y acción bloqueada.
+- No hubo migración ni modificación de datos; legacy y sus bases permanecieron estrictamente en sólo lectura. El artefacto web local quedó actualizado en `Chess.Api/wwwroot` y no se realizó publicación externa.
+
+## 2026-12-10 — Token de restablecimiento retirado de la interfaz
+
+- La página **Nueva contraseña** obtiene el token exclusivamente del enlace seguro generado por el backend y dejó de presentarlo como un campo visible o editable.
+- Cuando el enlace no contiene token, la interfaz muestra el error correspondiente, oculta el campo de contraseña y mantiene deshabilitada la acción de actualización; el usuario conserva la salida para solicitar un enlace nuevo.
+- El contrato del API y el vínculo de correo de un solo uso permanecen sin cambios: el token continúa enviándose al servidor únicamente al confirmar la nueva contraseña.
+- Evidencia: pruebas focalizadas de identidad **9/9**, build TypeScript/Vite correcto con **309 módulos** y verificación visual en `http://localhost:5080/restablecer-contrasena` mostrando únicamente el campo **Nueva contraseña**.
+- No hubo migración ni modificación de datos; legacy y sus bases permanecieron estrictamente en sólo lectura. El artefacto web local quedó actualizado en `Chess.Api/wwwroot` y no se realizó publicación externa.
+

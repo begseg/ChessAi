@@ -48,24 +48,29 @@ export function PasswordRecoveryRequestPage() {
 
 export function PasswordRecoveryResetPage() {
   const [params] = useSearchParams()
-  const [token, setToken] = useState(params.get('token') ?? '')
+  const token = params.get('token')?.trim() ?? ''
   const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [sending, setSending] = useState(false)
   const [passwordVisible, setPasswordVisible] = useState(false)
-  const [formError, setFormError] = useState<string | null>(params.get('token') ? null : 'El enlace de restablecimiento no incluye un token válido.')
-  const tokenErrorId = useId()
+  const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false)
+  const [formError, setFormError] = useState<string | null>(token ? null : 'El enlace de restablecimiento no incluye un token válido.')
+  const [confirmError, setConfirmError] = useState<string | null>(null)
   const passwordErrorId = useId()
+  const confirmErrorId = useId()
   const feedback = useFeedback()
   const navigate = useNavigate()
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
-    if (!token.trim()) { setFormError('El enlace de restablecimiento no incluye un token válido.'); return }
+    if (!token) { setFormError('El enlace de restablecimiento no incluye un token válido.'); return }
     if (!satisfiesPasswordPolicy(newPassword)) { setFormError(passwordPolicyDescription); return }
+    if (newPassword !== confirmPassword) { setConfirmError('Las contraseñas no coinciden.'); return }
     setFormError(null)
+    setConfirmError(null)
     setSending(true)
     try {
-      await authApi.resetPassword({ token: token.trim(), newPassword })
+      await authApi.resetPassword({ token, newPassword })
       feedback.success('Contraseña actualizada', 'Inicia sesión con tu nueva contraseña.')
       navigate('/login', { replace: true })
     } catch {
@@ -81,12 +86,17 @@ export function PasswordRecoveryResetPage() {
     ['Al menos 3 números', (newPassword.match(/\d/g)?.length ?? 0) >= 3],
     ['Al menos 2 símbolos', (newPassword.match(/[^A-Za-z0-9]/g)?.length ?? 0) >= 2],
   ] as const
+  const passwordReady = satisfiesPasswordPolicy(newPassword)
+  const passwordsMatch = confirmPassword.length > 0 && newPassword === confirmPassword
 
   return <AuthFrame title="Nueva contraseña" subtitle="Usa el enlace recibido y define una contraseña segura." variant="reset">
     <form className="auth-form" onSubmit={submit} aria-busy={sending}>
-      <label htmlFor="password-reset-token"><span className="auth-field-label">Token de restablecimiento</span><div className="xt-login-input"><input id="password-reset-token" placeholder="Token de restablecimiento" value={token} onChange={(event) => { setToken(event.target.value); setFormError(null) }} aria-invalid={Boolean(formError && !token.trim())} aria-describedby={formError && !token.trim() ? tokenErrorId : undefined} required /></div>{formError && !token.trim() && <small id={tokenErrorId} className="auth-field-error" role="alert">{formError}</small>}</label>
-      <label htmlFor="password-reset-new"><span className="auth-field-label">Nueva contraseña</span><div className="xt-password-container xt-login-input"><input id="password-reset-new" type={passwordVisible ? 'text' : 'password'} placeholder="Nueva contraseña" autoComplete="new-password" minLength={3} aria-describedby={formError && token.trim() ? passwordErrorId : newPassword.length ? 'reset-password-policy' : undefined} value={newPassword} onChange={(event) => { setNewPassword(event.target.value); setFormError(null) }} aria-invalid={Boolean(formError && token.trim())} required /><button className="auth-password-toggle" type="button" aria-label={passwordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={passwordVisible} onClick={() => setPasswordVisible((visible) => !visible)}><FontAwesomeIcon icon={passwordVisible ? faEyeSlash : faEye} /></button></div>{newPassword.length > 0 && <ul id="reset-password-policy" className="auth-password-requirements" aria-label="Requisitos de contraseña">{passwordRequirements.map(([label, valid]) => <li key={label} className={valid ? 'is-valid' : ''}><FontAwesomeIcon icon={faCheck} aria-hidden="true" />{label}</li>)}</ul>}{formError && token.trim() && <small id={passwordErrorId} className="auth-field-error" role="alert">{formError}</small>}</label>
-      <div className="xt-btn-log"><button className="button button-green auth-submit" type="submit" disabled={sending}>{sending ? 'Actualizando…' : 'Actualizar contraseña'}</button></div>
+      {!token && formError && <p className="auth-server-error" role="alert">{formError}</p>}
+      {token && <>
+        <label htmlFor="password-reset-new"><span className="auth-field-label">Nueva contraseña</span><div className="xt-password-container xt-login-input"><input id="password-reset-new" type={passwordVisible ? 'text' : 'password'} placeholder="Nueva contraseña" autoComplete="new-password" minLength={3} aria-describedby={formError ? passwordErrorId : 'reset-password-policy'} value={newPassword} onChange={(event) => { setNewPassword(event.target.value); setFormError(null); setConfirmError(null) }} aria-invalid={Boolean(formError)} required /><button className="auth-password-toggle" type="button" aria-label={passwordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={passwordVisible} onClick={() => setPasswordVisible((visible) => !visible)}><FontAwesomeIcon icon={passwordVisible ? faEyeSlash : faEye} /></button></div><ul id="reset-password-policy" className="auth-password-requirements" aria-label="Requisitos de contraseña">{passwordRequirements.map(([label, valid]) => <li key={label} className={valid ? 'is-valid' : ''}><FontAwesomeIcon icon={faCheck} aria-hidden="true" />{label}</li>)}</ul>{formError && <small id={passwordErrorId} className="auth-field-error" role="alert">{formError}</small>}</label>
+        <label htmlFor="password-reset-confirm"><span className="auth-field-label">Confirmar nueva contraseña</span><div className="xt-password-container xt-login-input"><input id="password-reset-confirm" type={confirmPasswordVisible ? 'text' : 'password'} placeholder="Repite la nueva contraseña" autoComplete="new-password" value={confirmPassword} onChange={(event) => { setConfirmPassword(event.target.value); setConfirmError(null) }} aria-invalid={Boolean(confirmError || (confirmPassword && !passwordsMatch))} aria-describedby={confirmError ? confirmErrorId : undefined} required /><button className="auth-password-toggle" type="button" aria-label={confirmPasswordVisible ? 'Ocultar confirmación' : 'Mostrar confirmación'} aria-pressed={confirmPasswordVisible} onClick={() => setConfirmPasswordVisible((visible) => !visible)}><FontAwesomeIcon icon={confirmPasswordVisible ? faEyeSlash : faEye} /></button></div>{confirmError && <small id={confirmErrorId} className="auth-field-error" role="alert">{confirmError}</small>}</label>
+      </>}
+      <div className="xt-btn-log"><button className="button button-green auth-submit" type="submit" disabled={sending || !token || !passwordReady || !passwordsMatch}>{sending ? 'Actualizando…' : 'Actualizar contraseña'}</button></div>
       <p className="auth-switch">¿El enlace venció? <Link to="/recuperar-cuenta">Solicita uno nuevo</Link></p>
     </form>
   </AuthFrame>

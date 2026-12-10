@@ -27,7 +27,21 @@ internal sealed class SmtpTransactionalEmailSender(
         {
             From = new MailAddress(configuration.FromAddress, configuration.FromDisplayName),
             Subject = "Restablece tu contraseña de ChessFace",
-            Body = $"<p>Recibimos una solicitud para restablecer tu contraseña.</p><p><a href=\"{WebUtility.HtmlEncode(resetLink)}\">Restablecer contraseña</a></p><p>El enlace expira en 30 minutos. Si no solicitaste este cambio, puedes ignorar este correo.</p>",
+            Body = $"""
+                <h2>Restablece tu contraseña de ChessFace</h2>
+                <p>Recibimos una solicitud para crear una nueva contraseña para tu cuenta.</p>
+                <p><a href="{WebUtility.HtmlEncode(resetLink)}">Crear nueva contraseña</a></p>
+                <p><strong>Este enlace expira en 30 minutos y solo puede utilizarse una vez.</strong></p>
+                <p>La nueva contraseña debe incluir:</p>
+                <ul>
+                  <li>al menos 3 caracteres;</li>
+                  <li>al menos 1 letra mayúscula;</li>
+                  <li>al menos 3 números;</li>
+                  <li>al menos 2 símbolos.</li>
+                </ul>
+                <p>No compartas este enlace ni el código incluido en él. ChessFace nunca te solicitará tu contraseña por correo.</p>
+                <p>Si no realizaste esta solicitud, ignora este mensaje; tu contraseña actual no cambiará.</p>
+                """,
             IsBodyHtml = true
         };
         message.To.Add(new MailAddress(recipientEmail));
