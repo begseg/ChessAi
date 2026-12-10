@@ -34,6 +34,8 @@ public static class DependencyInjection
             }
         });
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+        services.Configure<FeatureFlagOptions>(configuration.GetSection(FeatureFlagOptions.SectionName));
+        services.AddSingleton<IFeatureFlagService, ConfigurationFeatureFlagService>();
         services.AddSingleton<IValidateOptions<TransactionalEmailOptions>, TransactionalEmailOptionsValidator>();
         services.AddOptions<TransactionalEmailOptions>().Bind(configuration.GetSection(TransactionalEmailOptions.SectionName)).ValidateOnStart();
         services.AddSingleton<IValidateOptions<ChessAnalysisOptions>, ChessAnalysisOptionsValidator>();

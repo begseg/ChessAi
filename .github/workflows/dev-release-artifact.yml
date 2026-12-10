@@ -1,0 +1,63 @@
+name: DEV release artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version or deployment identifier
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    name: Validated DEV package
+    runs-on: windows-latest
+    timeout-minutes: 40
+    environment: DEV
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+          cache-dependency-path: sistema/codigo/aplicaciones/apps/chess-web/package-lock.json
+      - name: Restore and execute release gates
+        shell: pwsh
+        run: |
+          dotnet tool restore
+          dotnet restore ChessModern.sln
+          dotnet build ChessModern.sln -c Release --no-restore
+          dotnet test ChessModern.sln -c Release --no-build
+          npm ci --prefix sistema/codigo/aplicaciones/apps/chess-web
+          npm run lint --prefix sistema/codigo/aplicaciones/apps/chess-web
+          npm test --prefix sistema/codigo/aplicaciones/apps/chess-web
+      - name: Build reproducible package
+        shell: pwsh
+        env:
+          CHESSAI_BUILD_COMMIT: ${{ github.sha }}
+          CHESSAI_BUILD_VERSION: ${{ inputs.version }}
+          CHESSAI_BUILD_TIMESTAMP: ${{ github.event.repository.updated_at }}
+        run: >-
+          sistema/codigo/operaciones/release/New-ChessAiReleaseArtifact.ps1
+          -OutputPath "${{ runner.temp }}/chessai-release"
+          -Version "${{ inputs.version }}"
+          -Commit "${{ github.sha }}"
+      - name: Verify package integrity
+        shell: pwsh
+        run: sistema/codigo/operaciones/release/Test-ChessAiReleaseArtifact.ps1 -ArtifactPath "${{ runner.temp }}/chessai-release"
+      - name: Archive package
+        shell: pwsh
+        run: Compress-Archive -Path "${{ runner.temp }}/chessai-release/*" -DestinationPath "${{ runner.temp }}/chessai-dev-${{ inputs.version }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chessai-dev-${{ inputs.version }}-${{ github.sha }}
+          path: ${{ runner.temp }}/chessai-dev-${{ inputs.version }}.zip
+          retention-days: 30
+          if-no-files-found: error

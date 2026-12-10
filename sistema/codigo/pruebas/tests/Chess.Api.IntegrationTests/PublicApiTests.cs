@@ -77,6 +77,7 @@ public sealed class PublicApiTests : IClassFixture<PublicApiFactory>
         "GET api/v1/studies/public/discover",
         "GET api/v1/studies/shared/{token}",
         "GET api/v1/studies/{studyId:guid}",
+        "GET api/v1/version",
         "POST api/v1/auth/email-confirmations",
         "POST api/v1/auth/email-verification-requests",
         "POST api/v1/auth/login",

@@ -1,0 +1,99 @@
+name: Quality gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "codex/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend and migrations
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      DOTNET_CLI_UI_LANGUAGE: en
+      ConnectionStrings__ChessDatabase: Server=localhost;Database=chess_ci_model;User Id=sa;Password=NotUsed-Only-For-Model-Validation!;TrustServerCertificate=True
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Restore tools and packages
+        run: |
+          dotnet tool restore
+          dotnet restore ChessModern.sln
+      - name: Build
+        run: dotnet build ChessModern.sln -c Release --no-restore
+      - name: Reject model changes without a migration
+        run: >-
+          dotnet ef migrations has-pending-model-changes
+          --project sistema/codigo/backend/server/Chess.Infrastructure/Chess.Infrastructure.csproj
+          --startup-project sistema/codigo/backend/server/Chess.Api/Chess.Api.csproj
+          --configuration Release --no-build
+      - name: Test
+        run: dotnet test ChessModern.sln -c Release --no-build --logger "trx;LogFileName=tests.trx"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-test-results
+          path: "**/TestResults/*.trx"
+          if-no-files-found: ignore
+
+  frontend:
+    name: Frontend
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: sistema/codigo/aplicaciones/apps/chess-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+          cache-dependency-path: sistema/codigo/aplicaciones/apps/chess-web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  security:
+    name: Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_CLI_UI_LANGUAGE: en
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+          cache-dependency-path: sistema/codigo/aplicaciones/apps/chess-web/package-lock.json
+      - name: Audit .NET dependencies
+        shell: pwsh
+        run: sistema/codigo/operaciones/ci/Test-DotNetVulnerabilities.ps1
+      - name: Audit npm dependencies
+        working-directory: sistema/codigo/aplicaciones/apps/chess-web
+        run: |
+          npm ci
+          npm audit --audit-level=high
+      - name: Scan repository secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,31 @@
+name: Verify deployed release
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Deployment base URL
+        required: true
+        default: https://chessai.desa.evolverapps.com
+        type: string
+      expected_commit:
+        description: Full or abbreviated expected commit SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Health and version
+    runs-on: windows-latest
+    environment: DEV
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify ready state and deployed commit
+        shell: pwsh
+        run: >-
+          sistema/codigo/operaciones/release/Test-ChessAiDeployment.ps1
+          -BaseUrl "${{ inputs.url }}"
+          -ExpectedCommit "${{ inputs.expected_commit }}"
