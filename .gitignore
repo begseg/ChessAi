@@ -66,6 +66,7 @@ ops/publish/*.local.json
 !/Directory.Build.props
 !/dotnet-tools.json
 !/global.json
+!/.github/
 !/sistema/
 /sistema/*
 !/sistema/codigo/
